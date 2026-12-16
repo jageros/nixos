@@ -4,9 +4,9 @@
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = {
 		"bash", "json", "lua", "python", "go",
-		"vim", "gomod", "toml", "yaml", "vue",
-		"html", "http", "javascript",
-		"markdown", "markdown_inline", "typescript",
+		"vim", "gomod", "toml", "yaml",
+		"html", "http", "javascript", "javascriptreact",
+		"markdown", "markdown_inline", "typescript", "typescriptreact",
 		"proto", "sql", "regex", "gowork", "gosum",
 		"gotmpl", "comment", "latex", "typst",
 	},

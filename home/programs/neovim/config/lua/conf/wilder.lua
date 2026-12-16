@@ -1,8 +1,9 @@
 local wilder = require('wilder')
+-- The pipeline below uses Vim's fuzzy filter and search backend.
+wilder.set_option('use_python_remote_plugin', 0)
 wilder.setup({
 	modes = { ':', '/', '?' },
 })
-vim.api.nvim_command("silent! UpdateRemotePlugins") -- 需要载入一次py依赖 不然模糊过滤等失效
 -- 设置source
 wilder.set_option('pipeline', {
 	wilder.branch(
@@ -29,10 +30,7 @@ end
 
 wilder.set_option('renderer', wilder.popupmenu_renderer(
 	wilder.popupmenu_palette_theme({
-		-- 'single', 'double', 'rounded' or 'solid'
-		-- can also be a list of 8 characters, see :h wilder#popupmenu_palette_theme() for more details
-		-- border = 'rounded',
-		border = { " ", " ", " ", " ", " ", " ", " ", " " },
+		border = vim.o.winborder,
 		max_height = '30%', -- max height of the palette
 		min_height = '10%', -- set to the same as 'max_height' for a fixed height window
 		min_width = '30%',

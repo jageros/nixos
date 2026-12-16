@@ -1,12 +1,3 @@
--- local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
--- vim.api.nvim_create_autocmd("BufWritePre", {
--- 	pattern = "*.go",
--- 	callback = function()
--- 		require('go.format').goimport()
--- 	end,
--- 	group = format_sync_grp,
--- })
-local iterm = not vim.g.neovide and vim.env.TERM_PROGRAM == "iTerm.app"
 require("go").setup({
 	disable_defaults = false, -- true|false when true set false to all boolean settings and replace all table
 	-- settings with {}
@@ -24,86 +15,27 @@ require("go").setup({
 	comment_placeholder = "", -- comment_placeholder your cool placeholder e.g. ﳑ       
 	icons = { breakpoint = "🧘", currentpos = "🏃" }, -- setup to `false` to disable icons setup
 	verbose = false, -- output loginf in messages
-	lsp_cfg = {
-		settings = {
-			gopls = {
-				-- Distinguish package qualifiers from local variables in Darcula.
-				semanticTokens = true,
-				semanticTokenTypes = {
-					string = false, comment = false, number = false,
-					variable = false, parameter = false, property = false,
-				},
-				analyses = {
-					ST1000 = false, -- 明确禁用这个分析器
-					-- 如果你还在意其他 ST 开头的规则，也可以一并禁用
-					-- ST1003 = false,
-					-- ST1016 = false,
-				},
-			},
-		},
-	}, -- true: use non-default gopls setup specified in go/lsp.lua
-	-- false: do nothing
-	-- if lsp_cfg is a table, merge table with with non-default gopls setup in go/lsp.lua, e.g.
-	--   lsp_cfg = {settings={gopls={matcher='CaseInsensitive', ['local'] = 'your_local_module_path', gofumpt = true }}}
-	lsp_gofumpt = false, -- true: set default gofmt in gopls format to gofumpt
-	lsp_codelens = false, -- set to false to disable codelens, true by default, you can use a function
-	-- function(bufnr)
-	--    vim.api.nvim_buf_set_keymap(bufnr, "n", "<space>F", "<cmd>lua vim.lsp.buf.formatting()<CR>", {noremap=true, silent=true})
-	-- end
-	-- to setup a table of codelens
-	diagnostic = {
-		hdlr = true,
-		underline = true,
-		virtual_text = { space = 0, prefix = iterm and "" or "" },
-		signs = false,
-	}, -- hook lsp diag handler
-	-- virtual text setup
-	lsp_diag_update_in_insert = true,
-	lsp_document_formatting = true,
-	-- set to true: use gopls to format
-	-- false if you want to use other formatter tool(e.g. efm, nulls)
-	lsp_inlay_hints = {
-		enable = false,
-		-- Only show inlay hints for the current line
-		only_current_line = false,
-		-- Event which triggers a refersh of the inlay hints.
-		-- You can make this "CursorMoved" or "CursorMoved,CursorMovedI" but
-		-- not that this may cause higher CPU usage.
-		-- This option is only respected when only_current_line and
-		-- autoSetHints both are true.
-		only_current_line_autocmd = "CursorHold",
-		-- whether to show variable name before type hints with the inlay hints or not
-		-- default: false
-		show_variable_name = true,
-		-- prefix for parameter hints
-		parameter_hints_prefix = iterm and " " or " ",
-		show_parameter_hints = false,
-		-- prefix for all the other hints (type, chaining)
-		other_hints_prefix = "-> ",
-		-- whether to align to the lenght of the longest line in the file
-		max_len_align = false,
-		-- padding from the left if max_len_align is true
-		max_len_align_padding = 1,
-		-- whether to align to the extreme right or not
-		right_align = false,
-		-- padding from the right if right_align is true
-		right_align_padding = 6,
-		-- The color of the hints
-		highlight = "Comment",
-	},
-	gopls_cmd = nil, -- if you need to specify gopls path and cmd, e.g {"/home/user/lsp/gopls", "-logfile","/var/log/gopls.log" }
-	gopls_remote_auto = true, -- add -remote=auto to gopls
+	-- Let lsp/mason.lua enable gopls and lsp/handlers.lua handle diagnostics.
+	lsp_cfg = false,
+	diagnostic = false,
+	gopls_cmd = { "gopls" },
+	gopls_remote_auto = true,
+	lsp_codelens = false,
+	lsp_inlay_hints = { enable = false },
+	lsp_on_client_start = function(_, bufnr)
+		vim.keymap.set("n", "<Space>ff", "<Cmd>Format<CR>", { buffer = bufnr, desc = "Format code" })
+	end,
 	gocoverage_sign = "█",
 	sign_priority = 0, -- change to a higher number to override other signs
 	dap_debug = true, -- set to false to disable dap
-	dap_debug_gui = {}, -- bool|table put your dap-ui setup here set to false to disable
-	dap_debug_vt = { enabled_commands = true, all_frames = true }, -- bool|table put your dap-virtual-text setup here set to false to disable
-
+	-- conf/dap.lua owns the UI and inline values for all DAP sessions.
+	dap_debug_gui = false,
+	dap_debug_vt = false,
 	dap_port = 38697, -- can be set to a number, if set to -1 go.nvim will pickup a random port
 	dap_timeout = 15, --  see dap option initialize_timeout_sec = 15,
 	dap_retries = 20, -- see dap option max_retries
 	build_tags = "", -- set default build tags
-	textobjects = true, -- enable default text jobects through treesittter-text-objects
+	textobjects = false, -- Requires the legacy nvim-treesitter.configs API.
 	test_runner = "go", -- one of {`go`, `richgo`, `dlv`, `ginkgo`, `gotestsum`}
 	verbose_tests = true, -- set to add verbose flag to tests deprecated, see '-v' option
 	run_in_floaterm = false, -- set to true to run in float window. :GoTermClose closes the floatterm
@@ -131,3 +63,19 @@ require("go").setup({
 		_, _, _ = code, signal, output
 	end, -- callback for jobexit, output : string
 })
+
+-- Keep go.nvim's build flags, static checks and Go keymaps. Blink and Conform
+-- provide completion capabilities and formatting for every language.
+local gopls = require("go.lsp").config()
+gopls.capabilities = nil
+gopls.handlers = nil
+gopls.settings.gopls = vim.tbl_deep_extend("force", gopls.settings.gopls, {
+	-- Distinguish package qualifiers from local variables in Darcula.
+	semanticTokens = true,
+	semanticTokenTypes = {
+		string = false, comment = false, number = false,
+		variable = false, parameter = false, property = false,
+	},
+	analyses = { ST1000 = false },
+})
+return gopls

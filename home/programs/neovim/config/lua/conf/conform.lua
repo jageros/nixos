@@ -1,37 +1,46 @@
-require("conform").setup({
-	format_on_save = {
-		-- These options will be passed to conform.format()
+local conform = require("conform")
+local prettier = { "prettier", timeout_ms = 10000, lsp_format = "never" }
+local function web_formatter(bufnr)
+	if require("lsp.frontend").biome_root(bufnr) then
+		return { "biome", timeout_ms = 10000, lsp_format = "never" }
+	end
+	return prettier
+end
+
+conform.setup({
+	default_format_opts = {
 		timeout_ms = 8000,
-		lsp_fallback = true,
+		lsp_format = "fallback",
 	},
+	format_on_save = {},
 	formatters = {
-		prettier = { timeout_ms = 10000 }, -- 针对 prettier 单独放宽
+		biome = { command = "biome" },
 	},
 	formatters_by_ft = {
 		lua = { "stylua" },
-		-- Conform will run multiple formatters sequentially
 		go = { "goimports" },
-		python = {
-			-- To fix lint errors.
-			"ruff_fix",
-			-- To run the Ruff formatter.
-			"ruff_format",
-		},
-		["javascript"] = { "prettier" },
-		["javascriptreact"] = { "prettier" },
-		["typescript"] = { "prettier" },
-		["typescriptreact"] = { "prettier" },
-		["vue"] = { "prettier" },
-		["css"] = { "prettier" },
-		["scss"] = { "prettier" },
-		["less"] = { "prettier" },
-		["html"] = { "prettier" },
-		["json"] = { "prettier" },
-		["jsonc"] = { "prettier" },
-		["yaml"] = { "prettier" },
-		["markdown"] = { "prettier" },
-		["markdown.mdx"] = { "prettier" },
-		["graphql"] = { "prettier" },
-		["handlebars"] = { "prettier" },
+		python = { "ruff_fix", "ruff_format" },
+		javascript = web_formatter,
+		javascriptreact = web_formatter,
+		typescript = web_formatter,
+		typescriptreact = web_formatter,
+		vue = prettier,
+		css = web_formatter,
+		scss = prettier,
+		less = prettier,
+		html = prettier,
+		json = web_formatter,
+		jsonc = web_formatter,
+		yaml = prettier,
+		markdown = prettier,
+		["markdown.mdx"] = prettier,
+		graphql = web_formatter,
+		handlebars = prettier,
 	},
 })
+
+vim.api.nvim_create_user_command("Format", function()
+	if vim.bo.buftype == "" and vim.bo.modifiable then
+		conform.format({ async = true })
+	end
+end, { desc = "Format with Conform, falling back to LSP" })

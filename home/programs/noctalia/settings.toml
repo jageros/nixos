@@ -9,13 +9,13 @@ blur_intensity = 0.0
 tint_intensity = 0.0
 
 [bar.default]
-background_opacity = 0.9499999787658453
+background_opacity = 0.88
 border = "primary"
 capsule_fill = "hover"
 capsule_foreground = "primary"
 capsule_thickness = 0.99999998137354851
 center = [ "clock", "date" ]
-color = "primary"
+color = "on_surface"
 end = [ "tray", "notifications", "clipboard", "bluetooth", "cpu", "ram", "volume", "control-center", "session" ]
 font_weight = 300
 icon_color = "secondary"
@@ -23,7 +23,7 @@ margin_edge = 6
 margin_ends = 6
 padding = 15
 panel_overlap = 2
-radius = 9
+radius = 12
 scale = 0.90000000596046448
 start = [ "launcher", "wallpaper", "workspaces", "network_rx", "network_tx" ]
 thickness = 30
@@ -101,10 +101,10 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
 
         [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
         background = true
-        background_color = "outline_variant"
-        background_opacity = 1.0
+        background_color = "#141923"
+        background_opacity = 0.84
         background_padding = 12
-        background_radius = 25
+        background_radius = 18
         color = "secondary"
         forecast_days = 6
         shadow = false
@@ -122,14 +122,14 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
 
         [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
         background = true
-        background_color = "outline_variant"
-        background_opacity = 1.0
+        background_color = "#141923"
+        background_opacity = 0.84
         background_padding = 18.0
-        background_radius = 25
+        background_radius = 18
 
 [dock]
 active_scale = 1.3000000193715096
-background_opacity = 0.40999999083578587
+background_opacity = 0.55
 colorize_icons = true
 cross_axis_padding = 6
 icon_size = 34
@@ -173,6 +173,7 @@ pre_action_fade_seconds = 30
 enabled = true
 blur_intensity = 0.58999998681247234
 blurred_desktop = true
+tint_color = "#0E1117"
 tint_intensity = 0.69999998435378075
 
 [lockscreen_widgets]
@@ -219,14 +220,14 @@ widget_order = [ "lockscreen-widget-0000000000000002", "lockscreen-widget-000000
         show_forecast = true
 
 [notification]
-background_opacity = 0.99999997764825821
+background_opacity = 0.88
 border = false
 colorize_icons = true
 position = "top_center"
 scale = 0.85000000521540642
 
 [osd]
-background_opacity = 0.99999997764825821
+background_opacity = 0.88
 border = false
 offset_y = 6
 

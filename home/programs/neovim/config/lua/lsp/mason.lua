@@ -1,14 +1,3 @@
-local status_ok, mason = pcall(require, "mason")
-if not status_ok then
-	return
-end
-
-local status_ok_1, mason_lspconfig = pcall(require, "mason-lspconfig")
-if not status_ok_1 then
-	return
-end
-
--- pylsp pyright ruff_lsp
 local servers = {
 	"bashls",
 	"jsonls",
@@ -17,9 +6,11 @@ local servers = {
 	"golangci_lint_ls",
 	"yamlls",
 	"lua_ls",
-	"vue_ls",
 	"vtsls",
-	"ts_ls",
+	"eslint",
+	"biome",
+	"tailwindcss",
+	"emmet_language_server",
 	-- "basedpyright",
 	"ruff",
 	-- "ty",
@@ -27,8 +18,8 @@ local servers = {
 	"pyrefly",
 }
 
--- Here we declare which settings to pass to the mason, and also ensure servers are installed. If not, they will be installed automatically.
 local settings = {
+	PATH = "append",
 	ui = {
 		border = vim.o.winborder,
 		icons = {
@@ -41,45 +32,32 @@ local settings = {
 	max_concurrent_installers = 4,
 }
 
-local handlers = {
-	["textDocument/hover"] = function()
-		vim.lsp.buf.hover({ border = vim.o.winborder })
-	end,
-	-- ["textDocument/signatureHelp"] = function()
-	-- 	vim.lsp.buf.signature_help({ border = "rounded" })
-	-- end,
-}
+-- Blink registers completion capabilities for "*" when its plugin loads.
+vim.lsp.config("gopls", require("conf.go"))
 
-vim.lsp.config("*", {
-	on_attach = require("lsp.handlers").on_attach,
-	capabilities = require("lsp.handlers").capabilities,
-	handlers = handlers,
-})
-
-local lspconfig_status_ok, lspconfig = pcall(require, "lspconfig")
-if not lspconfig_status_ok then
-	return
-end
-
-local opts = {}
-
-for _, server in pairs(servers) do
-	opts = {
-		on_attach = require("lsp.handlers").on_attach,
-		capabilities = require("lsp.handlers").capabilities,
-		handlers = handlers,
-	}
-	server = vim.split(server, "@")[1]
-	if server == "lua_ls" then
-		opts.settings = {
-			Lua = {
-				diagnostics = {
-					-- Get the language server to recognize the `vim` global
-					globals = { "vim" },
-				},
+-- Keep the Lua editor integration and Ruff logging formerly supplied by Navigator.
+vim.lsp.config("lua_ls", {
+	flags = { debounce_text_changes = 500 },
+	settings = {
+		Lua = {
+			runtime = { version = "LuaJIT", path = { "lua/?.lua", "lua/?/init.lua" } },
+			diagnostics = { enable = true, globals = { "vim" } },
+			completion = { callSnippet = "Both" },
+			hint = { enable = true, typeCoverage = true },
+			workspace = {
+				library = { vim.env.VIMRUNTIME, vim.fn.stdpath("config") },
+				checkThirdParty = false,
+				maxPreload = 1000,
+				preloadFileSize = 40000,
 			},
-		}
-	end
+			telemetry = { enable = false },
+		},
+	},
+})
+vim.lsp.config("ruff", { init_options = { settings = { logLevel = "info" } } })
+
+for _, server in ipairs(servers) do
+	local opts = {}
 	if server == "basedpyright" then
 		opts.settings = {
 			basedpyright = {
@@ -147,36 +125,6 @@ for _, server in pairs(servers) do
 			},
 		}
 	end
-	if server == "golangci_lint_ls" then
-		local configs = require("lspconfig/configs")
-		if not configs.golangcilsp then
-			configs.golangcilsp = {
-				default_config = {
-					cmd = { "golangci-lint-langserver" },
-					root_dir = lspconfig.util.root_pattern(".git", "go.mod"),
-					init_options = {
-						command = {
-							"golangci-lint",
-							"run",
-							"--output.json.path",
-							"stdout",
-							"--show-stats=false",
-							"--issues-exit-code=1",
-						},
-					},
-				},
-			}
-		end
-		-- lspconfig.golangci_lint_ls.setup({
-		-- 	filetypes = { "go", "gomod" },
-		-- })
-		opts.settings = {
-			golangci_lint_ls = {
-				filetypes = { "go", "gomod" },
-			},
-		}
-	end
-
 	if server == "pyrefly" then
 		opts.settings = {
 			pyrefly = {
@@ -196,87 +144,29 @@ for _, server in pairs(servers) do
 		-- end
 	end
 
-	vim.lsp.config(server, opts)
-	vim.lsp.enable(server)
-	-- lspconfig[server].setup(opts)
-	-- ::continue::
+	if opts.settings then
+		vim.lsp.config(server, opts)
+	end
 end
 
-local vue_language_server_path = vim.env.NVIM_VUE_LANGUAGE_SERVER
-	or (vim.fn.stdpath("data") .. "/mason/packages/vue-language-server/node_modules/@vue/language-server")
-local tsserver_filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" }
-local vue_plugin = {
-	name = "@vue/typescript-plugin",
-	location = vue_language_server_path,
-	languages = { "vue" },
-	configNamespace = "typescript",
-}
-local vtsls_config = {
-	settings = {
-		vtsls = {
-			tsserver = {
-				globalPlugins = {
-					vue_plugin,
-				},
-			},
-		},
-	},
-	filetypes = tsserver_filetypes,
-}
-local ts_ls_config = {
-	init_options = {
-		plugins = {
-			vue_plugin,
-		},
-	},
-	filetypes = tsserver_filetypes,
-}
-local vue_ls_config = {
-	on_init = function(client)
-		client.handlers["tsserver/request"] = function(_, result, context)
-			local ts_clients = vim.lsp.get_clients({ bufnr = context.bufnr, name = "ts_ls" })
-			local vtsls_clients = vim.lsp.get_clients({ bufnr = context.bufnr, name = "vtsls" })
-			local clients = {}
-			vim.list_extend(clients, ts_clients)
-			vim.list_extend(clients, vtsls_clients)
-			if #clients == 0 then
-				vim.notify("Could not found `vtsls` lsp client, vue_lsp would not work with it.", vim.log.levels.ERROR)
-				return
-			end
-			local ts_client = clients[1]
+require("lsp.frontend").setup()
 
-			local param = unpack(result)
-			local id, command, payload = unpack(param)
-			ts_client:exec_cmd({
-				command = "typescript.tsserverRequest",
-				arguments = {
-					command,
-					payload,
-				},
-				title = "",
-			}, { bufnr = context.bufnr }, function(_, r)
-				local response = r and r.body
-				local response_data = { { id, response } }
-				---@diagnostic disable-next-line: param-type-mismatch
-				client:notify("tsserver/response", response_data)
-			end)
+-- mason-lspconfig refreshes the registry on setup, even with an empty install list.
+local has_mason, mason = pcall(require, "mason")
+if has_mason then
+	mason.setup(settings)
+	local missing = vim.tbl_filter(function(server)
+		local cmd = vim.lsp.config[server].cmd
+		return type(cmd) == "table" and vim.fn.executable(cmd[1]) == 0
+	end, servers)
+	if #missing > 0 then
+		local ok, installer = pcall(require, "mason-lspconfig")
+		if ok then
+			installer.setup({ ensure_installed = missing, automatic_enable = false })
 		end
-	end,
-}
--- nvim 0.11 or above
-vim.lsp.config("vtsls", vtsls_config)
-vim.lsp.config("vue_ls", vue_ls_config)
--- vim.lsp.config("ts_ls", ts_ls_config)
-vim.lsp.enable({ "vtsls", "vue_ls" })
-
--- Prefer the Nix-provided tools and only ask Mason for missing servers.
-settings.PATH = "append"
-mason.setup(settings)
-local missing = vim.tbl_filter(function(server)
-	local cmd = vim.lsp.config[server].cmd
-	return type(cmd) == "table" and vim.fn.executable(cmd[1]) == 0
-end, servers)
-mason_lspconfig.setup({
-	ensure_installed = missing,
-	automatic_enable = false,
-})
+	else
+		-- Keep :LspInstall / :LspUninstall available alongside :Mason.
+		pcall(require, "mason-lspconfig.api.command")
+	end
+end
+vim.lsp.enable(servers)

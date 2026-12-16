@@ -75,10 +75,10 @@ require("vim._core.ui2").enable({
 	},
 })
 
--- -- neovide
-vim.g.neovide_refresh_rate = 180
-vim.g.neovide_refresh_rate_idle = 180
-vim.g.neovide_no_idle = true
+-- VSync uses the current monitor's refresh rate for animation timing.
+-- Use 240 Hz for the focused timer and as a fallback when the rate is unknown.
+vim.g.neovide_refresh_rate = 240
+vim.g.neovide_refresh_rate_idle = 10 -- Unfocused window timer.
 vim.g.neovide_cursor_vfx_mode = { "pixiedust", "sonicboom" }
 -- vim.g.neovide_cursor_vfx_mode = "pixiedust"
 vim.g.neovide_cursor_vfx_opacity = 200
@@ -100,8 +100,8 @@ local palette = require("darcula")
 local glass = palette.glass
 vim.g.neovide_theme = "dark"
 -- The default Normal color fills the outer frame. Explicit backgrounds fill the editor.
-vim.g.neovide_opacity = glass.editor_opacity or glass.opacity
-vim.g.neovide_normal_opacity = glass.opacity
+vim.g.neovide_opacity = glass.editor_opacity
+vim.g.neovide_normal_opacity = glass.frame_opacity
 vim.g.neovide_window_blurred = true
 vim.g.neovide_floating_blur = true
 vim.g.neovide_floating_blur_amount_x = glass.blur

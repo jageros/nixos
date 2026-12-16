@@ -30,6 +30,8 @@ SDDM 使用 Forest 登录主题。登录后由 Niri 管理 Wayland 窗口，[Noc
 
 显示器使用自动检测的模式。Niri 在打开或关闭窗口、切换焦点和工作区时播放音效。键盘按键音未启用。
 
+桌面采用深色半透明风格。Noctalia 的状态栏、通知和音量等屏幕提示为 88% 不透明度，天气和日历卡片为 84%。Niri 的常规窗口使用 12px 圆角，工作区切换和桌面卡片使用 18px 圆角。GTK 使用与 Noctalia 模板配套的 `adw-gtk3-dark`，保留 Fluent 图标和 Bibata 光标。壁纸仍可改变强调色。
+
 | 快捷键 | 操作 |
 | --- | --- |
 | Super + Enter | 打开 Kitty |
@@ -43,9 +45,11 @@ SDDM 使用 Forest 登录主题。登录后由 Niri 管理 Wayland 窗口，[Noc
 | Super + Alt + ← / → | 上一张或下一张壁纸 |
 | Super + L | 锁屏 |
 | Super + X | 电源菜单 |
+| Super + 1–9 | 切换工作区，保留 Ctrl + 数字给应用 |
+| Super + Shift + 1–9 | 将当前列移到对应工作区 |
 | Super + K | 用 wl-kbptr 的字母标签定位并左键点击 |
-| Alt + K | 用网格定位并左键点击 |
-| Alt + C | 用字母标签定位并右键点击 |
+| Super + Alt + K | 用网格定位并左键点击 |
+| Super + Alt + C | 用字母标签定位并右键点击 |
 | Super + J / U | 用 wlrctl 上下滚动 |
 
 Home Manager 将 `home/system/niri/niri/` 中的静态配置部署到 `~/.config/niri/`，将 `home/programs/noctalia/settings.toml` 作为 `~/.config/noctalia/config.toml` 的默认配置。Noctalia 会在应用主题时生成 `~/.config/niri/noctalia.kdl`，首次启动时允许该文件不存在。
@@ -61,6 +65,8 @@ systemctl --user status noctalia.service
 ## Kitty 与 Zsh
 
 按 `Super + Enter` 打开 Kitty，默认进入 Zsh。Kitty 管理终端窗口、标签页和滚动历史，Zsh 负责执行命令、补全和语法高亮。系统的 `TERMINAL` 环境变量指向 `kitty`。
+
+在 Kitty 中进入 Neovim 时，编辑器会标记当前终端窗口。Kitty 将编辑器使用的 `Ctrl + Shift` 组合键以及 `Ctrl + F/B` 交给 Neovim。退出或挂起后恢复 Kitty 快捷键。例如 `Ctrl + Shift + F` 在编辑器内搜索当前文件，在 Zsh 中打开终端滚动历史。
 
 终端配置在 [home/programs/kitty/default.nix](home/programs/kitty/default.nix)，命令行配置在 [home/programs/shell/zsh.nix](home/programs/shell/zsh.nix)。
 
@@ -83,17 +89,66 @@ Fcitx5 在 Wayland 下使用 Rime 和 FluentDark 候选窗主题。[输入法模
 
 ## Neovim 与 Neovide
 
-[Neovim 0.13.0](https://github.com/neovim/neovim/releases/tag/v0.13.0) 与 Neovide 共用 `home/programs/neovim/config/` 下的 Lua 配置。Neovide 继续使用仓库原有的定制分支，启动时直接调用 Home Manager 生成的 Neovim。Darcula 主题分别控制编辑区和边框的透明度，Niri 负责背景模糊。
+[Neovim 0.13.0](https://github.com/neovim/neovim/releases/tag/v0.13.0) 与 Neovide 共用[仓库中的 Lua 配置](home/programs/neovim/config/)。Neovide 使用定制分支，启动时直接调用 [Home Manager 生成的 Neovim](home/programs/neovim/default.nix)。修改仓库后重建系统即可部署，不会从 Mac 自动同步。
 
-这些文件是本机配置的快照。修改仓库中的文件并重建系统即可部署，不会从 Mac 自动同步。Home Manager 管理配置文件，Neovim 将撤销记录和插件锁的可写副本存放在 `~/.local/state/nvim/`。首次启动需要联网，lazy.nvim 会依照 `lazy-lock.json` 安装锁定的 75 个插件，Tree-sitter 管理器会按配置准备解析器。语言服务器、格式化工具和 Delve 由 Nix 提供。
+### 暗色外观
+
+唯一的自定义主题是 Darcula。编辑区底色为 `#0E1117`，Go 的包名、类型、接收者和函数调用使用不同的语义颜色。[调色板](home/programs/neovim/config/lua/darcula.lua)集中控制配色和透明度，[窗口设置](home/programs/neovim/config/lua/options.lua)将参数应用到 Neovide。
+
+- Neovide 的编辑区不透明度为 88%，外框为 72%。浮窗使用 `winblend = 9`，不透明度约为 80%，圆角半径为行高的 60%。浮窗模糊由 Neovide 绘制，窗口背后的模糊沿用 Niri 设置。
+- Kitty 里的 Neovim 使用相同的深色配色和字符圆角边框。Kitty 背景不透明度为 88%。Niri 不再对 Kitty 和 Neovide 叠加整窗透明度，失焦时文字仍然清晰。
+- [Neovide](home/programs/neovide/default.nix) 开启垂直同步与空闲按需重绘，保留光标粒子、滚动和浮窗动画。活动动画跟随窗口所在屏幕的当前模式。4K 屏使用 60 Hz，1080p 屏最高支持 240 Hz。读取不到刷新率时按 240 Hz 估算帧间隔，失焦定时频率为 10 Hz。可用 `niri msg outputs` 确认实际模式，配置不会强制切换显示器模式。
+
+### 插件与开发工具
+
+首次启动需要联网。lazy.nvim 按[锁文件](home/programs/neovim/config/lazy-lock.json)安装 50 个插件及依赖，`tree-sitter-manager.nvim` 负责[清单](home/programs/neovim/config/lua/plugins.lua)中的 25 个解析器和语法高亮。撤销记录及插件锁的可写副本保存在 `~/.local/state/nvim/`。
+
+日常启动时，Telescope、Wilder、调试器、差异视图和预览工具按命令、文件类型或首次使用加载。Wilder 使用 Vim 的模糊过滤和搜索，不再每次启动执行 `:UpdateRemotePlugins`。Nix 提供全部语言服务时跳过 Mason 安装器的注册表刷新。用 `:Lazy profile` 查看加载耗时。
+
+| 功能 | 当前配置 |
+| --- | --- |
+| 补全与签名 | [Blink](home/programs/neovim/config/lua/conf/blink.lua) 提供代码补全和函数签名，原生 `vim.snippet` 展开 friendly-snippets 模板。Wilder 处理 `:`、`/` 和 `?` |
+| 搜索与导航 | [Telescope](home/programs/neovim/config/lua/conf/telescope.lua) 搜索文件、文本和代码定义。`:Telescope projects` 调用 project.nvim 的项目列表，`:Telescope oldfiles` 打开最近文件。Lspsaga 提供代码预览和重命名 |
+| 交互与专注 | Telescope 处理列表选择，Dressing 处理文本输入。用 True Zen 的 `:TZAtaraxis` 切换专注模式，或选中代码后执行 `:TZNarrow` |
+| 语言服务 | [统一的 LSP 配置](home/programs/neovim/config/lua/lsp/mason.lua)优先使用 Nix 提供的工具，Mason 补充缺失的服务。TypeScript、JavaScript 和 React 共用 vtsls |
+| Go 开发 | gopls 提供语言服务，go.nvim 负责 Go 命令和测试。[DAP 配置](home/programs/neovim/config/lua/conf/dap.lua)统一管理调试窗口、行内变量和远程连接，Delve 由 Nix 提供 |
+| 格式化 | 保存、`:Format` 和格式化快捷键共用 [Conform](home/programs/neovim/config/lua/conf/conform.lua)。前端按项目选择 Biome 或 Prettier，避免 LSP 重复格式化。Go 使用 goimports，Lua 使用 StyLua，Python 使用 Ruff |
+
+### TypeScript 与 React
+
+在装好项目依赖的目录中打开 `.ts`、`.tsx` 或 `.jsx` 文件。vtsls 会显示推断出的变量和函数返回类型。将光标放在组件属性或 Hook 上按 `K` 可查看详细类型。React 的类型来自项目依赖，通常包括与 React 版本匹配的 `@types/react` 和 `@types/react-dom`。
+
+输入 `useState` 或项目导出的组件名时，在 Blink 菜单中确认带有模块来源的候选项即可插入对应的 `import`。粘贴代码后按 `Ctrl + Shift + P` 可一次补齐缺少的导入，终端中也可以先按 `F2` 再按 `p`。
+
+[前端工具配置](home/programs/neovim/config/lua/lsp/frontend.lua)按打开文件所属的项目选择工具，从桌面启动 Neovide 也适用。
+
+- JSX 和 TSX 输入 `<Panel>` 时自动补上 `</Panel>`，修改标签名时同步另一端。Emmet 在带项目标记的 JSX、TSX、HTML、CSS 等文件中提供缩写补全，例如 `div.card`。
+- ESLint 根据配置文件或 `package.json` 中的 `eslintConfig` 启用。Tailwind 根据配置文件或项目依赖启用。开发时需先安装项目依赖。
+- 存在 Biome 配置时，JS、TS、JSX、TSX、CSS、JSON、JSONC 和 GraphQL 由 Biome 格式化，对应项目不重复启用 ESLint。其他前端项目仍用 Prettier，ESLint 只提供检查和手动修复。
+- 默认仅在 `~/workspace` 及其子目录启用项目 TypeScript SDK、ESLint 和 Tailwind。可用环境变量 `NVIM_TRUSTED_ROOTS` 覆盖，多个目录用冒号分隔。项目 SDK 还要求依赖锁文件及项目内的 `node_modules/typescript/lib/tsserver.js`，否则使用 vtsls 自带的版本。该范围只控制这三项，不隔离其他插件或格式化工具。
+
+### 代码大纲、冲突处理与预览
+
+- 在有文档符号支持的代码文件中，普通模式按 `F3` 切换右侧 Lspsaga 大纲。`o` 展开或折叠，回车跳转，`q` 关闭。
+- 在 Git 仓库中按 `F6` 切换 Diffview。普通改动使用双栏，冲突文件使用三栏。在合并结果窗格用 `[x` 和 `]x` 定位冲突，`\co` 选 ours，`\ct` 选 theirs，`\ca` 保留双方。检查结果后自行保存、暂存。变基时请按窗格内容确认双方版本。
+- 已保存的 Markdown 文件可按 `F5` 打开默认浏览器实时预览，再按一次停止服务。服务只监听 `127.0.0.1:5500`，以当前文档目录为根目录。只预览可信文档，离开文档后也可用 `:LivePreview close` 停止。
+
+### 常用快捷键
 
 | Linux 快捷键 | 功能 |
 | --- | --- |
 | Ctrl + Shift + S | 保存 |
 | Ctrl + Shift + T | 文件树 |
+| Ctrl + Shift + E | 浮窗浏览文件 |
 | Ctrl + Shift + O | 查找项目文件 |
+| Ctrl + Shift + F | 搜索当前文件 |
 | Ctrl + Shift + G | 搜索项目内容 |
+| Ctrl + Shift + B / K | 跳转到定义 / 实现 |
+| Ctrl + Shift + P | 补全缺少的导入，Go 会整理导入 |
 | Ctrl + Shift + L | 格式化 |
+| F3 / F5 / F6 | 代码大纲 / Markdown 浏览器预览 / Git 差异与冲突 |
+| F7 | 插入模式手动补全、查看或隐藏文档，Ctrl + 空格留给 Fcitx5 |
+| F8 | 在 Telescope 的实时搜索或动态工作区符号搜索中，对结果继续模糊筛选 |
 | F12 | 打开或隐藏浮动终端 |
 
 终端截获组合键时，可以先按 F2 再按对应字母，例如 F2 后按 s 保存。使用 `nvim --version` 核对版本，在编辑器中运行 `:Lazy` 和 `:checkhealth vim.lsp` 检查插件及语言服务。

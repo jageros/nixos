@@ -118,13 +118,13 @@ animations {
 
 overview {
     zoom 0.35
-    backdrop-color "#e67e80ff"
+    backdrop-color "#0E11174D"
 	workspace-shadow {
         off
         softness 20
         spread 1
         offset x=0 y=0
-        color "#e67e80ff"
+        color "#080B1099"
     }
 }
 
@@ -132,10 +132,10 @@ recent-windows {
     off
     open-delay-ms 150
     highlight {
-        urgent-color "#999999ff"
-        active-color "#ff9999ff"
+        urgent-color "#F08787"
+        active-color "#90C1FF"
         padding 0
-        corner-radius 0
+        corner-radius 12
     }
     previews {
         max-height 500
@@ -292,25 +292,10 @@ window-rule {
     open-maximized false
     open-maximized-to-edges false
 }
-// tweak opacity for inactive windows
-window-rule {
-    match is-active=false
-    opacity 0.8
-    // opacity 0.70
-
-	shadow {
-			// on
-			off
-			softness 0
-			spread 0
-			offset x=0 y=0
-			draw-behind-window true
-			// color "#6784e4"
-			// inactive-color "#6784e4"
-		}
-}
 window-rule {
     match app-id="kitty"
+    // Kitty 自行处理背景透明度，保留文字的不透明度。
+    opacity 1.0
     default-column-width {
         proportion 0.45
     }
@@ -359,7 +344,7 @@ window-rule {
 	open-on-workspace "browser"
     // opacity 0.7
 	popups {
-        geometry-corner-radius 10
+        geometry-corner-radius 12
 
         background-effect {
 			xray true
@@ -502,10 +487,11 @@ binds {
     Mod+K repeat=false {
         spawn "wl-kbptr"
     }
-    Alt+K repeat=false {
+    // Leave Alt+K and Alt+C to mini.move and Telescope.
+    Mod+Alt+K repeat=false {
         spawn "wl-kbptr" "-o" "modes=tile,click"
     }
-    Alt+C repeat=false {
+    Mod+Alt+C repeat=false {
         spawn "wl-kbptr" "-o" "mode_click.button=right"
     }
     Mod+J  {
@@ -606,31 +592,32 @@ binds {
     Mod+Shift+I {
         move-workspace-up
     }
-    Ctrl+1 {
+    // Keep Ctrl+digits available for tabs and Neovim's alternate file.
+    Mod+1 {
         focus-workspace 1
     }
-    Ctrl+2 {
+    Mod+2 {
         focus-workspace 2
     }
-    Ctrl+3 {
+    Mod+3 {
         focus-workspace 3
     }
-    Ctrl+4 {
+    Mod+4 {
         focus-workspace 4
     }
-    Ctrl+5 {
+    Mod+5 {
         focus-workspace 5
     }
-    Ctrl+6 {
+    Mod+6 {
         focus-workspace 6
     }
-    Ctrl+7 {
+    Mod+7 {
         focus-workspace 7
     }
-    Ctrl+8 {
+    Mod+8 {
         focus-workspace 8
     }
-    Ctrl+9 {
+    Mod+9 {
         focus-workspace 9
     }
     Mod+Shift+1 {

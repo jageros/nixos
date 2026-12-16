@@ -26,20 +26,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-	-- root dir change
-	-- orgin repo
-	-- "ahmedkhalf/project.nvim",
-	-- "TheLeoP/project.nvim",
-	{
-		"DrKJeff16/project.nvim",
-		dependencies = { -- OPTIONAL. Choose any of the following
-			{
-				"nvim-telescope/telescope.nvim",
-				dependencies = { "nvim-lua/plenary.nvim" },
-			},
-		},
-		opts = {},
-	},
+	"DrKJeff16/project.nvim",
 
 	-- lualine
 	{
@@ -52,18 +39,33 @@ require("lazy").setup({
 	{
 		"jiaoshijie/undotree",
 		dependencies = "nvim-lua/plenary.nvim",
+		lazy = true,
+		config = function() require("conf.undotree") end,
 	},
 
 	-- " Go
 	"ray-x/go.nvim",
-	"ray-x/guihua.lua",
+	{ "ray-x/guihua.lua", build = "cd lua/fzy && make" },
 
 	-- auto pairs
 	{
 		"windwp/nvim-autopairs",
+		event = "InsertEnter",
 		config = function()
 			require("nvim-autopairs").setup({})
 		end,
+	},
+	{
+		"windwp/nvim-ts-autotag",
+		ft = { "javascriptreact", "typescriptreact" },
+		-- The plugin also registers future FileType events. Keep plain TS generics untouched.
+		opts = {
+			opts = { enable_close = false, enable_rename = false },
+			per_filetype = {
+				javascriptreact = { enable_close = true, enable_rename = true },
+				typescriptreact = { enable_close = true, enable_rename = true },
+			},
+		},
 	},
 
 	-- comment
@@ -74,44 +76,6 @@ require("lazy").setup({
 	-- 	end,
 	-- },
 
-	-- themes
-	"shaunsingh/nord.nvim",
-	"yazeed1s/oh-lucy.nvim",
-	"folke/tokyonight.nvim",
-	-- "marko-cerovac/material.nvim",
-	"sainnhe/everforest",
-	-- "themercorp/themer.lua",
-	-- {
-	-- 	"hardhackerlabs/theme-vim",
-	-- 	config = function()
-	-- 		-- vim.cmd.colorscheme("hardhacker")
-	-- 	end,
-	-- },
-	-- {
-	-- 	"AlexvZyl/nordic.nvim",
-	-- 	lazy = false,
-	-- 	priority = 1000,
-	-- 	config = function()
-	-- 		-- require('nordic').load()
-	-- 	end,
-	-- },
-	-- { "Mofiqul/dracula.nvim" },
-	-- {
-	-- 	"0xstepit/flow.nvim",
-	-- 	lazy = false,
-	-- 	priority = 1000,
-	-- 	opts = {
-	-- 		-- Your configuration options here.
-	-- 	},
-	-- },
-	-- {
-	-- 	"dgox16/oldworld.nvim",
-	-- 	lazy = false,
-	-- 	priority = 1000,
-	-- },
-	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
-	-- "frenzyexists/aquarium-vim",
-
 	-- find and grep
 	"kyazdani42/nvim-web-devicons",
 
@@ -119,50 +83,15 @@ require("lazy").setup({
 	"neovim/nvim-lspconfig",
 	"williamboman/mason.nvim", -- Helper for installing most language servers
 	"williamboman/mason-lspconfig.nvim",
-	"ray-x/lsp_signature.nvim", -- show function signature when typing
 
-	-- vue
+	-- TypeScript and React
 	"yioneko/nvim-vtsls",
 
-	-- lsp help
-	{
-		"ray-x/navigator.lua",
-		dependencies = {
-			{ "ray-x/guihua.lua", build = "cd lua/fzy && make" },
-			{ "neovim/nvim-lspconfig" },
-		},
-	},
-
-	-- 代码片段，用于cmp自动提示
-	"L3MON4D3/LuaSnip", -- Snippet engine
-
-	-- cmp
-	{
-		"hrsh7th/nvim-cmp",
-		"hrsh7th/cmp-buffer", -- buffer completions
-		"hrsh7th/cmp-path", -- path completions
-		"hrsh7th/cmp-cmdline", -- cmdline completions
-		"saadparwaiz1/cmp_luasnip", -- snippet completions
-		"hrsh7th/cmp-nvim-lsp",
-		"hrsh7th/cmp-nvim-lua",
-		"f3fora/cmp-spell", -- spell check
-		"onsails/lspkind.nvim", -- cmp kind
-		"lukas-reineke/cmp-rg",
-	},
-	-- {
-	-- 	"saghen/blink.cmp",
-	-- 	-- optional: provides snippets for the snippet source
-	-- 	dependencies = { "rafamadriz/friendly-snippets" },
-	--
-	-- 	-- use a release tag to download pre-built binaries
-	-- 	version = "1.*",
-	-- },
-
+	-- Completion, native snippets and signature help
 	{
 		"saghen/blink.cmp",
 		dependencies = {
 			"saghen/blink.lib",
-			-- optional: provides snippets for the snippet source
 			"rafamadriz/friendly-snippets",
 		},
 	},
@@ -173,15 +102,10 @@ require("lazy").setup({
 		dependencies = "kyazdani42/nvim-web-devicons",
 	},
 
-	-- Treesitter (lightweight parser management)
-	{
-		"nvim-treesitter/nvim-treesitter",
-		lazy = false,
-		build = ":TSUpdate",
-	},
+	-- Parsers, queries and highlighting share one manager.
 	{
 		"romus204/tree-sitter-manager.nvim",
-		dependencies = {}, -- tree-sitter CLI must be installed system-wide
+		lazy = false,
 		config = function()
 			local ensure_installed = {
 				"bash",
@@ -193,13 +117,13 @@ require("lazy").setup({
 				"gomod",
 				"toml",
 				"yaml",
-				"vue",
 				"html",
 				"http",
 				"javascript",
 				"markdown",
 				"markdown_inline",
 				"typescript",
+				"tsx",
 				"proto",
 				"sql",
 				"regex",
@@ -228,7 +152,7 @@ require("lazy").setup({
 	-- start bord
 	{
 		"startup-nvim/startup.nvim",
-		dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
+		dependencies = "nvim-lua/plenary.nvim",
 		config = function()
 			require("startup").setup(require("conf.start"))
 		end,
@@ -274,8 +198,11 @@ require("lazy").setup({
 	},
 
 	-- zen mode
-	"folke/zen-mode.nvim",
-	"obmutescences/true-zen.nvim",
+	{
+		"obmutescences/true-zen.nvim",
+		cmd = { "TZAtaraxis", "TZFocus", "TZMinimalist", "TZNarrow" },
+		config = function() require("conf.true-zen") end,
+	},
 
 	-- highlight todo
 	{
@@ -293,45 +220,40 @@ require("lazy").setup({
 	-- gitsigns
 	{
 		"lewis6991/gitsigns.nvim",
-		config = function()
-			require("gitsigns").setup()
-		end,
+		event = { "BufReadPre", "BufNewFile" },
+		cmd = "Gitsigns",
+		opts = { current_line_blame = true },
 	},
 
 	-- Telescope
 	{
 		"nvim-telescope/telescope.nvim",
+		cmd = "Telescope",
+		init = function()
+			-- The first code action can need the picker before any :Telescope command.
+			local select = vim.ui.select
+			vim.ui.select = function(...)
+				vim.ui.select = select
+				require("lazy").load({ plugins = { "telescope.nvim" } })
+				return vim.ui.select(...)
+			end
+		end,
+		config = function() require("conf.telescope") end,
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"kyazdani42/nvim-web-devicons",
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
 			"nvim-telescope/telescope-ui-select.nvim",
-			"kkharji/sqlite.lua",
-			"nvim-telescope/telescope-frecency.nvim",
 			"nvim-telescope/telescope-file-browser.nvim",
-			"nvim-telescope/telescope-project.nvim",
-			"smartpde/telescope-recent-files",
-			"jonarrien/telescope-cmdline.nvim",
 		},
 	},
 
-	-- noice
-	-- {
-	-- 	"folke/noice.nvim",
-	-- 	enabled = true,
-	-- 	-- 完整配置在 lua/conf/noice.lua；不写 opts，避免 lazy 自动 setup 造成二次初始化
-	-- 	dependencies = {
-	-- 		-- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
-	-- 		"MunifTanjim/nui.nvim",
-	-- 		-- OPTIONAL:
-	-- 		--   `nvim-notify` is only needed, if you want to use the notification view.
-	-- 		--   If not available, we use `mini` as the fallback
-	-- 		"rcarriga/nvim-notify",
-	-- 	},
-	-- },
-
 	-- cmdline
-	"wookayin/wilder.nvim",
+	{
+		"wookayin/wilder.nvim",
+		event = "CmdlineEnter",
+		config = function() require("conf.wilder") end,
+	},
 
 	-- {
 	-- 	"jackMort/ChatGPT.nvim",
@@ -347,13 +269,20 @@ require("lazy").setup({
 	-- },
 
 	-- dap
-	"theHamsta/nvim-dap-virtual-text",
 	{
-		"rcarriga/nvim-dap-ui",
-		dependencies = {
-			"mfussenegger/nvim-dap",
-			"nvim-neotest/nvim-nio",
+		"mfussenegger/nvim-dap",
+		ft = "go",
+		cmd = {
+			"DapContinue", "DapToggleBreakpoint", "DapClearBreakpoints", "DapToggleRepl",
+			"DapStepOver", "DapStepInto", "DapStepOut", "DapPause", "DapTerminate",
+			"DapDisconnect", "DapRestartFrame", "DapNew", "DapEval", "DapSetLogLevel", "DapShowLog",
 		},
+		dependencies = {
+			"nvim-neotest/nvim-nio",
+			"rcarriga/nvim-dap-ui",
+			"theHamsta/nvim-dap-virtual-text",
+		},
+		config = function() require("conf.dap") end,
 	},
 	-- colors
 	{
@@ -368,10 +297,17 @@ require("lazy").setup({
 		"stevearc/conform.nvim",
 	},
 
-	-- pick icon
-	"stevearc/dressing.nvim",
+	-- Telescope owns vim.ui.select. Dressing only handles free-form input.
+	{
+		"stevearc/dressing.nvim",
+		opts = {
+			select = { enabled = false },
+			input = { border = vim.o.winborder, win_options = { winblend = require("darcula").blend } },
+		},
+	},
 	{
 		"ziontee113/icon-picker.nvim",
+		cmd = { "IconPickerNormal", "IconPickerInsert", "IconPickerYank" },
 		config = function()
 			require("icon-picker").setup({
 				disable_legacy_commands = true,
@@ -379,39 +315,32 @@ require("lazy").setup({
 		end,
 	},
 
-	-- {
-	-- 	"ThePrimeagen/refactoring.nvim",
-	-- 	dependencies = {
-	-- 		{ "nvim-lua/plenary.nvim" },
-	-- 		{ "nvim-treesitter/nvim-treesitter" },
-	-- 		"lewis6991/async.nvim",
-	-- 	},
-	-- 	config = function()
-	-- 		require("refactoring").setup({})
-	-- 	end,
-	-- },
-
-	-- float term
-	-- { "akinsho/toggleterm.nvim", version = "*", config = true },
-
-	-- git diffent view
-	"sindrets/diffview.nvim",
-
+	-- Keep normal diffs side by side. Only conflicts need a third, editable pane.
 	{
-		"xiyaowong/transparent.nvim",
-		init = function() vim.g.transparent_enabled = false end,
+		"sindrets/diffview.nvim",
+		cmd = {
+			"DiffviewOpen", "DiffviewFileHistory", "DiffviewClose", "DiffviewFocusFiles",
+			"DiffviewToggleFiles", "DiffviewRefresh", "DiffviewLog",
+		},
+		opts = { view = { merge_tool = { layout = "diff3_mixed" } } },
 	},
 
 	-- trouble
 	{
 		"folke/trouble.nvim",
+		cmd = "Trouble",
 		config = function()
 			require("trouble").setup({})
 		end,
 	},
 
 	-- lspsaga.nvim
-	"nvimdev/lspsaga.nvim",
+	{
+		"nvimdev/lspsaga.nvim",
+		event = "LspAttach",
+		cmd = "Lspsaga",
+		config = function() require("conf.lspsaga") end,
+	},
 
 	-- show indent
 	{
@@ -434,8 +363,8 @@ require("lazy").setup({
 	-- line diagnostic
 	{
 		"rachartier/tiny-inline-diagnostic.nvim",
-		event = "VeryLazy", -- Or `LspAttach`
-		priority = 1000, -- needs to be loaded in first
+		event = "VeryLazy",
+		config = function() require("conf.line-diagnostic") end,
 	},
 
 	{
@@ -446,18 +375,14 @@ require("lazy").setup({
 		},
 	},
 
-	-- colorful cmp menu
-	"xzbdmw/colorful-menu.nvim",
-
-	-- markdown
-	-- {
-	-- 	"MeanderingProgrammer/render-markdown.nvim",
-	-- 	dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.nvim" }, -- if you use the mini.nvim suite
-	-- 	-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },        -- if you use standalone mini plugins
-	-- 	-- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
-	-- 	opts = {},
-	-- },
-
+	-- Markdown
+	{
+		"brianhuster/live-preview.nvim",
+		cmd = "LivePreview",
+		config = function()
+			require("livepreview.config").set({ address = "127.0.0.1", dynamic_root = true })
+		end,
+	},
 	{
 		"blackhat-7/vellum.nvim",
 		ft = "markdown",

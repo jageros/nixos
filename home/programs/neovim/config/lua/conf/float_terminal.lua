@@ -38,7 +38,7 @@ function M.toggle(cwd)
 		buf = api.nvim_create_buf(false, true)
 	end
 	win = api.nvim_open_win(buf, true, vim.tbl_extend("force", bounds(), {
-		style = "minimal", border = "solid", title = " 终端 ", title_pos = "center",
+		style = "minimal", border = vim.o.winborder, title = " 终端 ", title_pos = "center",
 	}))
 	vim.wo[win].winbar = ""
 	vim.wo[win].winhighlight = "Normal:NormalFloat,NormalNC:NormalFloat"

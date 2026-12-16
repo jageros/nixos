@@ -1,3 +1,15 @@
+let
+  # The matching Neovim UI sets this window variable only while it is active.
+  editorKeys = [
+    "ctrl+f" "ctrl+b"
+  ] ++ builtins.map (key: "ctrl+shift+" + key) [
+    "s" "w" "d" "c" "x" "v" "a" "z" "r" "slash"
+    "f" "g" "o" "t" "e" "l" "p" "b" "k" "comma" "period" "minus" "backslash"
+  ];
+  passToEditor = builtins.concatStringsSep "\n" (
+    builtins.map (key: "map --when-focus-on var:in_editor " + key) editorKeys
+  );
+in
 {
   xdg.configFile = {
     "kitty/current-theme.conf".source = ./theme.conf;
@@ -10,16 +22,14 @@
   programs.kitty = {
     enable = true;
     keybindings = {
-      # Reset existing mappings
       "ctrl+tab" = "next_tab";
-	  "cmd+t" = "new_tab";
-	  # "ctrl+shift+f" = "launch --type=overlay --stdin-source=@screen_scrollback fzf --no-sort --no-mouse --exact -i --tac";
-	  "ctrl+shift+f" = "show_scrollback";
+      "cmd+t" = "new_tab";
     };
 	font.name = "Comic Code";
 	# font.name = "Monofur Nerd font Mono Italic";
 	font.size = 11;
     settings = {
+      background_opacity = "0.88";
       scrollback_lines = 10000;
       initial_window_width = 1200;
       initial_window_height = 600;
@@ -49,6 +59,8 @@ scrollback_pager nvim -u NONE -R -M -c 'lua require(\"kitty+page\")(INPUT_LINE_N
 cursor_trail_decay 0.5 1
 map ctrl+f send_key right
 map ctrl+b send_key left
+map ctrl+shift+f show_scrollback
+${passToEditor}
 modify_font cell_width 110%
 modify_font cell_height 4px
 visual_bell_color               none

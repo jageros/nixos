@@ -46,6 +46,7 @@
 -- ^core go$ | rb$ | py$
 
 local telescope = require("telescope")
+local refine = { i = { ["<F8>"] = require("telescope.actions").to_fuzzy_refine } }
 -- local icons = require("config.icons")
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -126,6 +127,7 @@ local tel_config = {
 			},
 		},
 		live_grep = {
+			mappings = refine,
 			only_sort_text = true,
 			previewer = true,
 			layout_config = {
@@ -135,6 +137,7 @@ local tel_config = {
 				preview_cutoff = 120,
 			},
 		},
+		lsp_dynamic_workspace_symbols = { mappings = refine },
 		oldfiles = {
 			previewer = false,
 			path_display = formattedName,
@@ -212,44 +215,12 @@ local tel_config = {
 			override_file_sorter = true, -- override the file sorter
 			case_mode = "smart_case", -- or "ignore_case" or "respect_case"
 		},
+		-- The Darcula layout separates prompt and results, so each needs its own rounded border.
 		["ui-select"] = {
-			require("telescope.themes").get_dropdown({
-				previewer = false,
-				initial_mode = "normal",
-				sorting_strategy = "ascending",
-				layout_strategy = "darcula",
-				layout_config = {
-					horizontal = {
-						width = 0.5,
-						height = 0.4,
-						preview_width = 0.6,
-					},
-				},
-			}),
-		},
-		frecency = {
-			default_workspace = "CWD",
-			show_scores = true,
-			show_unindexed = true,
-			disable_devicons = false,
-			ignore_patterns = {
-				"*.git/*",
-				"*/tmp/*",
-				"*/lua-language-server/*",
-			},
-		},
-		cmdline = {
-			-- Adjust telescope picker size and layout
-			picker = {
-				layout_config = {
-					width = 40,
-					height = 25,
-				},
-			},
-			-- Triggers any shell command using overseer.nvim (`:!`)
-			overseer = {
-				enabled = true,
-			},
+			previewer = false,
+			results_title = false,
+			initial_mode = "normal",
+			layout_config = { width = 0.5, height = 0.4 },
 		},
 	},
 }
@@ -257,9 +228,5 @@ local tel_config = {
 telescope.setup(tel_config)
 telescope.load_extension("fzf")
 telescope.load_extension("ui-select")
--- telescope.load_extension("refactoring")
-telescope.load_extension("frecency")
 telescope.load_extension("file_browser")
-telescope.load_extension("project")
-telescope.load_extension("recent_files")
-telescope.load_extension("cmdline")
+telescope.load_extension("projects")

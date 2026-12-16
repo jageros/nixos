@@ -29,7 +29,7 @@ layout {
         softness 10
         spread 0
         offset x=0 y=0
-		color "#df8549"
+		color "#080B1099"
     }
 
 	focus-animation {
@@ -120,7 +120,7 @@ layout {
 			// 光效形态："ripple"（从窗口边缘向外扩散并淡出的光环）| "pulse"（贴边柔和呼吸辉光）
 			style "pulse"
 			// 光晕颜色（支持十六进制含透明通道或 hsla）
-			color "#31f6b9cc"
+			color "#90C1FFCC"
 			// 扩散半径（逻辑像素，范围 0..128，推荐 12..22）
 			spread 16.0
 			// 光效强度（范围 0..2，推荐 0.7..1.2）
@@ -156,7 +156,7 @@ layout {
 
 		// 视觉润色（静止回到 1.0 时自动归零，零常驻性能开销）
 		// 缩放下探时工作区动态长出的圆角半径（逻辑像素，范围 0..128）
-		corner-radius 0.0
+		corner-radius 18.0
 		// 缩放时显示的工作区浮空阴影透明度（范围 0..1；复用 overview.workspace-shadow 样式）
 		shadow-opacity 1
 		// 缩放露出底层背景时的轻微压暗力度（范围 0..1）
@@ -207,7 +207,7 @@ layout {
 		// 3D 翻转瞬间掠过工作区表面的斜向玻璃高光强度（范围 0..1，推荐 0.10..0.18）
 		sheen 0.5
 		// 切换过程中的动态工作区圆角（逻辑像素，范围 0..128；落位自动无缝归零）
-		corner-radius 0.0
+		corner-radius 18.0
 		// 跨工作区移动/拖拽中的窗口是否保持前景 1.0 比例不被压扁（默认 true）
 		exempt-moving-windows true
 		// 到顶/到底触发橡皮筋边界回弹时，是否联动轻微 3D 反折阻尼倾斜（默认 true）
@@ -225,14 +225,14 @@ layout {
 
 window-rule {
     match is-active=false
-    opacity 0.7
+    // 保留 config.kdl 为各应用设置的不透明度，避免失焦时重复混合。
 	shadow {
 			on
 			softness 0
 			spread 0
 			offset x=0 y=0
 			draw-behind-window false
-			inactive-color "hsla(24, 90%, 45%, 0.3)"
+			inactive-color "#080B104D"
 	}
 }
 
@@ -250,12 +250,11 @@ window-rule {
         // blur-offset 4.0
 
         tint {
-            to "hsla(120, 50%, 58%, 0.9)"
-            from "hsla(24, 70%, 58%, 0.9)"
+            to "#1A202B"
+            from "#0E1117"
             angle 80
             mode "linear" // linear | radial
-            // opacity 0.4
-            opacity 0.0
+            opacity 0.10
             linear-size 0.5    // solid start color along 20% of the axis
             linear-depth 1.0   // start color alpha multiplier (0..1)
             radial-size 0.8    // solid center color out to 35% of the radius
@@ -370,9 +369,9 @@ window-picker {
         letters "ASDFXCREWQ"
         font "Comic Code"
         size 15
-        text-color "#df8549"
-        background-color "hsla(24, 90%, 10%, 0.3)"
-        border-color "#df8549"
+        text-color "#D6DEE9"
+        background-color "#141923E0"
+        border-color "#90C1FF"
         padding-x 14
         padding-y 7
         gap 12
@@ -383,7 +382,7 @@ window-picker {
     // These effects apply to the desktop as a whole; previews and labels stay sharp.
     backdrop {
         brightness 1.0
-        color "#10131a33"
+        color "#0E111733"
         saturation 1.2
 
         blur {
@@ -424,16 +423,16 @@ window-picker {
         // [新增] 在卡片信息条左侧显示 XDG 应用图标（缺失时自动生成磨砂首字母徽章）
         show-icons false
         // [新增] 卡片 1px 定向玻璃高光描边色
-        // glass-border "#31f6b9"
+        glass-border "#90C1FF44"
 
         info {
             font "Comic Code"
             title-size 13.5
             app-id-size 16
             workspace-size 10
-            title-color "#df8549"
-            app-id-color "#5ec95e"
-            workspace-color "#5ec95ed0"
+            title-color "#D6DEE9"
+            app-id-color "#90C1FF"
+            workspace-color "#AAB6C4"
             padding-x 5
             padding-y 10
             height 58
@@ -455,14 +454,10 @@ window-picker {
     }
 
     selection {
-        focused-color "#5ec95e"
-        hover-color "#5ec95e"
+        focused-color "#90C1FF"
+        hover-color "#D6DEE9"
         glow true         // false 关闭光晕
         // [新增] 静止时是否持续呼吸脉冲（false = 动效收敛后 0 FPS 零功耗静默；true = 持续呼吸）
         glow-pulse true
     }
-}
-
-overview {
-	backdrop-color "hsla(24, 90%, 10%, 0.3)"
 }

@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 {
   programs.neovim = {
     enable = true;
@@ -9,6 +9,7 @@
     # Use the same language servers and formatters in the terminal and Neovide.
     extraPackages = with pkgs; [
       ripgrep
+      lsof # live-preview.nvim checks whether the preview port is available
       bash-language-server
       vscode-langservers-extracted
       dockerfile-language-server
@@ -21,17 +22,13 @@
       gofumpt
       delve
       typescript
-      typescript-language-server
       vtsls
-      vue-language-server
+      tailwindcss-language-server
+      emmet-language-server
+      biome
       prettier
       pyrefly
       ruff
-    ];
-
-    extraWrapperArgs = [
-      "--set" "LIBSQLITE" "${lib.getLib pkgs.sqlite}/lib/libsqlite3.so"
-      "--set" "NVIM_VUE_LANGUAGE_SERVER" "${pkgs.vue-language-server}/lib/language-tools/packages/language-server"
     ];
   };
 

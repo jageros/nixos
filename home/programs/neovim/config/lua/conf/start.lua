@@ -51,13 +51,8 @@ local settings = {
 		title = "Basic Commands",
 		margin = 5,
 		content = require("startup.themes.dashboard").body.content,
-		-- everforest
 		default_color = "",
 		highlight = "String",
-
-		-- hardhacker
-		-- default_color = require("darcula").call,
-		-- highlight = "",
 
 		oldfiles_amount = 0,
 	},

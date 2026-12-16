@@ -38,7 +38,16 @@ in {
       qt6Packages.fcitx5-chinese-addons
       # fcitx5-mozc    # japanese input method
       fcitx5-gtk # gtk im module
-      fcitx5-fluent
+      # 沿用 FluentDark 的半透明面板、模糊和阴影，只调整文字与选中项。
+      (fcitx5-fluent.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace FluentDark/theme.conf \
+            --replace-fail 'NormalColor=#cccccc' 'NormalColor=#D6DEE9' \
+            --replace-fail 'HighlightCandidateColor=#dddddd' 'HighlightCandidateColor=#90C1FF' \
+            --replace-fail 'HighlightColor=#dddddd' 'HighlightColor=#90C1FF' \
+            --replace-fail 'Color=#ffffff10' 'Color=#90C1FF18'
+        '';
+      }))
     ];
   };
 }

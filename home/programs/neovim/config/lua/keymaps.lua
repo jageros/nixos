@@ -1,6 +1,23 @@
 local mac = vim.fn.has("mac") == 1
 local mac_gui = mac and vim.g.neovide
 
+-- Let Kitty pass the editor shortcuts through, including its Ctrl+Shift+P prefix.
+if vim.env.KITTY_WINDOW_ID and not vim.g.neovide then
+	local group = vim.api.nvim_create_augroup("KittyEditorKeys", { clear = true })
+	local function editor_flag(events, value)
+		vim.api.nvim_create_autocmd(events, {
+			group = group,
+			callback = function()
+				if #vim.api.nvim_list_uis() > 0 then
+					vim.api.nvim_ui_send("\x1b]1337;SetUserVar=in_editor" .. value .. "\x07")
+				end
+			end,
+		})
+	end
+	editor_flag({ "VimEnter", "UIEnter", "VimResume" }, "=MQ==")
+	editor_flag({ "VimLeavePre", "VimSuspend" }, "")
+end
+
 if mac_gui then
 	-- Without Meta, Neovide sends both Cmd-L and Option-Cmd-L as <D-l>.
 	vim.g.neovide_input_macos_option_key_is_meta = "both"
@@ -63,27 +80,44 @@ end
 
 -- Follow the current window's jumplist across files.
 local modes = { "n", "i", "x" }
+-- F4 is reserved for Rime's schema menu.
+vim.keymap.set("n", "<F3>", "<Cmd>Lspsaga outline<CR>", { desc = "Toggle document outline" })
+vim.keymap.set("n", "<F6>", function()
+	if require("diffview.lib").get_current_view() then
+		vim.cmd.DiffviewClose()
+	else
+		vim.cmd.DiffviewOpen()
+	end
+end, { desc = "Toggle Git diff and conflict editor" })
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "markdown",
+	callback = function(event)
+		vim.keymap.set("n", "<F5>", function()
+			if require("livepreview").is_running() then
+				vim.cmd("LivePreview close")
+			elseif vim.fn.filereadable(vim.api.nvim_buf_get_name(0)) == 1 then
+				vim.cmd("LivePreview start")
+			else
+				vim.notify("请先保存 Markdown 文件", vim.log.levels.INFO)
+			end
+		end, { buffer = event.buf, desc = "Toggle Markdown browser preview" })
+	end,
+})
+
 map(modes, "<M-D-Left>", normal .. "<C-o>", { desc = "Jump back" })
 map(modes, "<M-D-Right>", normal .. "<C-i>", { desc = "Jump forward" })
 
-map(modes, "<M-D-l>", function()
-	if vim.bo.buftype ~= "" or not vim.bo.modifiable then
-		return
-	end
-	require("conform").format({ async = true, lsp_format = "fallback" })
-end, { desc = "Format code" })
+map(modes, "<M-D-l>", "<Cmd>Format<CR>", { desc = "Format code" })
 
 map(modes, "<M-C-D-i>", function()
 	if vim.bo.buftype ~= "" or not vim.bo.modifiable then return end
 
 	-- gopls adds missing packages when organizing imports. TS has a dedicated action.
 	local kind = vim.bo.filetype == "go" and "source.organizeImports" or "source.addMissingImports"
-	-- Both vtsls and ts_ls may offer the same edit for a single file.
-	local vtsls = vim.lsp.get_clients({ bufnr = 0, name = "vtsls", method = "textDocument/codeAction" })[1]
 	vim.lsp.buf.code_action({
 		context = { only = { kind }, diagnostics = {} },
-		filter = function(action, client_id)
-			return not action.disabled and (not vtsls or client_id == vtsls.id)
+		filter = function(action)
+			return not action.disabled
 		end,
 		apply = true,
 	})

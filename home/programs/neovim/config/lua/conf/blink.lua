@@ -1,6 +1,12 @@
 local blend = require("darcula").blend
 
 require("blink.cmp").setup({
+	-- Fcitx5 owns Ctrl+Space on the Niri desktop.
+	keymap = {
+		preset = "default",
+		["<C-space>"] = false,
+		["<F7>"] = { "show", "show_documentation", "hide_documentation" },
+	},
 	enabled = function()
 		return vim.api.nvim_get_mode().mode == "i" -- 仅插入模式启用（命令行补全已单独禁用）
 	end,
@@ -10,7 +16,11 @@ require("blink.cmp").setup({
 		nerd_font_variant = "mono",
 	},
 
-	-- (Default) Only show the documentation popup when manually triggered
+	signature = {
+		enabled = true,
+		window = { border = vim.o.winborder, winblend = blend },
+	},
+
 	completion = {
 		ghost_text = {
 			enabled = false,
@@ -31,10 +41,6 @@ require("blink.cmp").setup({
 		},
 		-- accept = { auto_brackets = { enabled = true } },
 		menu = {
-			-- 输入满 2 个字符才自动弹出补全菜单（手动 <C-space> 不受此限制）
-			-- auto_show = function(ctx)
-			-- 	return #ctx.get_keyword() >= 2
-			-- end,
 			border = vim.o.winborder,
 			winblend = blend,
 			scrollbar = false,
@@ -56,8 +62,7 @@ require("blink.cmp").setup({
 		},
 	},
 
-	-- Default list of enabled providers defined so that you can extend it
-	-- elsewhere in your config, without redefining it, due to `opts_extend`
+	-- The default snippet engine uses vim.snippet with friendly-snippets.
 	sources = {
 		default = { "lsp", "buffer", "path", "snippets" },
 	},

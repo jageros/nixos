@@ -1,5 +1,3 @@
--- Default configuration
-vim.diagnostic.config({ virtual_text = false })
 require("tiny-inline-diagnostic").setup({
 	preset = "ghost", -- Can be: "modern", "classic", "minimal", "powerline", ghost", "simple", "nonerdfont", "amongus"
 	hi = {

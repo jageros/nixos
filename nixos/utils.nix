@@ -89,7 +89,6 @@ in {
 	# neovim need
 	neovim
 	tree-sitter
-	prettierd
 	stylua
 	lldb_20
 	# mysql cli tools
