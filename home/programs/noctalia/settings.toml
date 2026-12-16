@@ -1,0 +1,363 @@
+config_version = 20
+
+[audio]
+colorize_icons = true
+enable_sounds = true
+
+[backdrop]
+blur_intensity = 0.0
+tint_intensity = 0.0
+
+[bar.default]
+background_opacity = 0.9499999787658453
+border = "primary"
+capsule_fill = "hover"
+capsule_foreground = "primary"
+capsule_thickness = 0.99999998137354851
+center = [ "clock", "date" ]
+color = "primary"
+end = [ "tray", "notifications", "clipboard", "bluetooth", "cpu", "ram", "volume", "control-center", "session" ]
+font_weight = 300
+icon_color = "secondary"
+margin_edge = 6
+margin_ends = 6
+padding = 15
+panel_overlap = 2
+radius = 9
+scale = 0.90000000596046448
+start = [ "launcher", "wallpaper", "workspaces", "network_rx", "network_tx" ]
+thickness = 30
+widget_spacing = 10
+
+    [bar.default.dead_zone.actions]
+    scroll_down = "volume-down 1"
+    scroll_up = "volume-up 1"
+
+[control_center]
+hidden_tabs = [ "media", "monitor", "power", "screen-time" ]
+sidebar = "full"
+sidebar_section = "full"
+width = 600
+
+    [control_center.calendar]
+    show_events_card = false
+
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "clipboard"
+
+    [[control_center.shortcuts]]
+    type = "wallpaper"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-0000000000000002", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 1008.0
+    box_width = 1136.0
+    cx = 1208.0
+    cy = 680.0
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        background_opacity = 0.0
+        background_padding = 0
+        background_radius = 14
+        bar_width = 0.5
+        bloom_intensity = 0.55000000000000004
+        inner_diameter = 0.65000000000000002
+        ring_opacity = 0.60000000000000009
+        rotation_speed = 1.3
+        sensitivity = 2.5
+        visualization_mode = "bars_rings"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 320.0
+    box_width = 416.0
+    cx = 2272.0
+    cy = 272.0
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = true
+        background_color = "outline_variant"
+        background_opacity = 1.0
+        background_padding = 12
+        background_radius = 25
+        color = "secondary"
+        forecast_days = 6
+        shadow = false
+        show_forecast = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 2199.0
+    cy = 803.5
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "calendar"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = true
+        background_color = "outline_variant"
+        background_opacity = 1.0
+        background_padding = 18.0
+        background_radius = 25
+
+[dock]
+active_scale = 1.3000000193715096
+background_opacity = 0.40999999083578587
+colorize_icons = true
+cross_axis_padding = 6
+icon_size = 34
+inactive_opacity = 0.69999998435378075
+inactive_scale = 0.80000001192092896
+item_spacing = 2
+magnification_scale = 1.4000000059604645
+main_axis_padding = 10
+margin_edge = 8
+shadow = false
+show_dots = true
+
+[hot_corners]
+delay_ms = 300
+enabled = true
+
+    [hot_corners.top_right]
+    action = "command"
+    command = "noctalia msg session lock"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 30
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 1800.0
+
+[lockscreen]
+enabled = true
+blur_intensity = 0.58999998681247234
+blurred_desktop = true
+tint_intensity = 0.69999998435378075
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-widget-0000000000000002", "lockscreen-widget-0000000000000001" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 200.0
+    box_width = 496.0
+    cx = 1280.0
+    cy = 260.0
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background_opacity = 0.0
+        center_text = true
+        clock_style = "digital"
+        color = "primary"
+        format = "{:%H:%M:%S}"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 512.0
+    box_width = 496.0
+    cx = 2288.0
+    cy = 304.0
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background_opacity = 0.0
+        color = "primary"
+        forecast_days = 6
+        show_forecast = true
+
+[notification]
+background_opacity = 0.99999997764825821
+border = false
+colorize_icons = true
+position = "top_center"
+scale = 0.85000000521540642
+
+[osd]
+background_opacity = 0.99999997764825821
+border = false
+offset_y = 6
+
+[shell]
+app_icon_color = "secondary"
+button_borders = false
+card_borders = false
+clipboard_history_max_entries = 500
+corner_radius_scale = 2.0
+input_borders = false
+launch_apps_as_systemd_services = true
+panel_anchor_bar = "default"
+polkit_agent = true
+polkit_colorize_icons = true
+popup_borders = false
+screen_time_colorize_icons = true
+settings_show_advanced = true
+telemetry_enabled = false
+time_format = "{:%H:%M:%S}"
+
+    [shell.animation]
+    speed = 0.40000000596046448
+
+    [shell.launcher]
+    colorize_icons = true
+    show_app_actions = true
+
+        [shell.launcher.providers.session]
+        global = true
+
+        [shell.launcher.providers.wallpaper]
+        prefix = ""
+
+    [shell.panel]
+    borders = false
+    session_placement = "floating"
+    shadow = false
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 25
+
+    [shell.screenshot]
+    confirm_region = true
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "suspend"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [shell.shadow]
+    alpha = 0.79999998211860657
+    direction = "center"
+
+    [shell.window_switcher]
+    colorize_icons = true
+
+[theme]
+builtin = "Rosé Pine"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "soft"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "niri", "qt" ]
+
+[wallpaper]
+edge_smoothness = 0.39999999105930328
+fill_color = "primary"
+transition_duration = 4000
+transition_on_startup = true
+
+[widget.clock]
+color = "tertiary"
+font_weight = 700
+format = "{:%H:%M:%S}"
+
+[widget.network_rx]
+network_speed_compact = true
+scale = 0.90000000000000013
+
+[widget.network_tx]
+network_speed_compact = true
+scale = 0.90000000000000013
+
+[widget.ram]
+stat = "ram_pct"
+
+[widget.tray]
+color = "primary"
+colorize_icons = true
+drawer = true
+drawer_columns = 4
+drawer_item_size = 14.0
+hidden = [ "udiskie" ]
+icon_color = "secondary"
+pinned = [ "wechat" ]
+scale = 0.85000000000000009
+
+[widget.workspaces]
+colorize_icons = true
+hide_when_empty = true
