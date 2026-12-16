@@ -2,7 +2,7 @@ vim.o.background = "dark"
 vim.cmd("highlight clear")
 vim.g.colors_name = "darcula"
 
-local c = require("darcula")
+local c = require("theme.darcula")
 local function set(names, fg, bg, attrs)
 	local style = vim.tbl_extend("force", { fg = fg, bg = bg }, attrs or {})
 	for name in names:gmatch("%S+") do

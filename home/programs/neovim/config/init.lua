@@ -1,8 +1,11 @@
--- Load all config files
-require("options")
-require("keymaps")
+require("core.options")
+require("core.keymaps")
 require("plugins")
-require("lsp")
-require("conf")
-require("themes") -- Theme at the end, to prevent overwrite by other plugins
-require("commands")
+
+-- Apply the colorscheme after plugin setup so our highlights win.
+vim.opt.termguicolors = true
+if vim.g.neovide then
+	vim.opt.winhighlight:append("Normal:DarculaEditor")
+end
+vim.cmd.colorscheme("darcula")
+require("core.commands")

@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ lib, ... }:
 let
   accent = "#7fbbb3";
   muted = "#$859289";

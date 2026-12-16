@@ -1,8 +1,0 @@
-require("conf.treesitter")
-require("conf.nvim-tree")
-require("conf.project")
-require("conf.lualine")
-require("conf.guihua")
-require("conf.conform")
-require("conf.illuminate")
-require("conf.blink")

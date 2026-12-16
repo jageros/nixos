@@ -1,0 +1,384 @@
+layout {
+    gaps 15
+    center-focused-column "always"
+    always-center-single-column
+    preset-column-widths {
+        proportion 0.5
+        proportion 1.0
+    }
+    preset-window-heights {
+        proportion 0.5
+        proportion 1.0
+    }
+    default-column-width {
+        proportion 0.4
+    }
+    focus-ring {
+        off
+        width 0
+    }
+    border {
+        off
+        width 0
+    }
+    shadow {
+        off
+        draw-behind-window false
+        softness 10
+        spread 0
+        offset x=0 y=0
+        color "#080B1099"
+    }
+
+    focus-animation {
+        on
+
+        // 焦点移动时使用一次脉冲，预设参数由下方的缩放与倾斜设置覆盖。
+        mode "impulse"
+
+        preset "tilt"
+
+        duration-ms 300
+        curve "ease-out-cubic"
+
+        disable-on-solo false
+        // 悬浮窗口是否禁用聚焦动画
+        disable-on-floating true
+        // 全屏窗口（视频/游戏）切回时是否禁用，避免缩进露黑边（默认 true）
+        disable-on-fullscreen true
+        // 最大化窗口是否禁用（默认 false）
+        disable-on-maximized false
+        // 新窗口首次打开获焦时是否跳过，避免与窗口打开动画打架（默认 true）
+        disable-on-open true
+        // 切换工作区导致的获焦是否跳过，避免与工作区缩放/3D切换叠加发晕（默认 false）
+        disable-on-workspace-switch false
+        // 快速连按方向键切换焦点时的防抖间隔（ms，默认 35；0 关闭）
+        debounce-ms 35
+
+        // 光影与平滑过渡通道
+        // 获焦瞬间窗口表面亮度微提增益（范围 0..0.5，0 关闭，推荐 0.05..0.10）
+        brightness-pulse 0.1
+        // 窗口透明度过渡时长（毫秒）。
+        opacity-transition-ms 220
+        // 获焦瞬间轻微向上悬浮抬升距离（逻辑像素，范围 -64..64；0 关闭，推荐 3..6）
+        lift 64.0
+
+        scale {
+            // 开启缩放形变
+            on
+
+            // 获焦瞬间的目标缩放比例（1.0 正常，< 1.0 向内收缩再弹回，> 1.0 向外鼓起再弹回）
+            flash-scale 0.5
+
+            // 面积守恒果冻挤压拉伸系数（范围 0..1；0 = 纯等比缩放，0.35..0.6 = Q弹果冻感且不缩小文字）
+            jelly 0.5
+
+            disable-on-solo false
+            disable-on-floating true
+        }
+
+        // 鼠标点击时根据指针所在位置调整倾斜方向。
+        tilt {
+            on
+            // 最大 3D 倾斜角度（度，范围 0..25，推荐 3.0..6.0）
+            angle 20.0
+            // 鼠标点击窗口获焦时，按点击所在的角落产生真实物理下压倾斜（true 开启 / false 仅跟随切换方向）
+            pointer-press true
+        }
+
+        glow {
+            off
+            // 光效形态："ripple"（从窗口边缘向外扩散并淡出的光环）| "pulse"（贴边柔和呼吸辉光）
+            style "pulse"
+            // 光晕颜色（支持十六进制含透明通道或 hsla）
+            color "#90C1FFCC"
+            // 扩散半径（逻辑像素，范围 0..128，推荐 12..22）
+            spread 16.0
+            // 光效强度（范围 0..2，推荐 0.7..1.2）
+            strength 0.85
+        }
+    }
+
+    // 工作区切换时的缩放与景深
+    workspace-dip {
+        on
+
+        mode "velocity"
+
+        // 最大下探缩放幅度（范围 0..1；例如 0.06 表示最深缩至 0.94，0.65 表示最深缩至 0.35）
+        strength 0.65
+
+        // 动画时长（ms）与缓动曲线（sync 与 velocity 模式均生效；也可换用 spring，并支持 spring + duration-ms 共存）
+        duration-ms 250
+        curve "ease-out-cubic"
+
+        // 一次跨越多工作区时自动加大景深的系数（范围 0..2；0 关闭，推荐 0.2..0.35）
+        distance-boost 0.2
+        // 连续快速切换工作区时保持在谷底滑行，避免反复从 1.0 重启抽搐（默认 true）
+        cruise-hold true
+        // sync 模式下钟形曲线的谷底峰值位置（范围 0.05..0.95；0.5 = 经典对称 sin，0.35 = 匹配 Spring 速度峰值）
+        peak-position 0.5
+
+        // 缩放下探时工作区动态长出的圆角半径（逻辑像素，范围 0..128）
+        corner-radius 18.0
+        // 缩放时显示的工作区浮空阴影透明度（范围 0..1；复用 overview.workspace-shadow 样式）
+        shadow-opacity 1
+        // 缩放露出底层背景时的轻微压暗力度（范围 0..1）
+        backdrop-dim 0.3
+        // 希区柯克反向景深视差：工作区向内缩时，底层壁纸轻微放大（范围 0.5..1.5；1.0 关闭，推荐 1.03..1.06）
+        backdrop-parallax 1.5
+    }
+
+    // 工作区切换时的 3D 透视
+    workspace-switch-3d {
+        on
+
+        style "tilt-slide"
+
+        // 远处工作区基础缩放比例（范围 0..1；1.0 不缩放，越小退得越远；tilt-slide/fan/swivel 生效）
+        depth 0.1
+
+        // 达到最大效果所需距离，单位为屏高（范围 0..10000；1.0 表示距中心 1 屏高即达满效果）
+        radius 1.0
+
+        // 过渡曲线指数（范围 0..10000；1.0 线性，越大越集中在屏幕边缘）
+        curve-power 1.0
+
+        // 切换时自动压缩两工作区之间的空白间隙（范围 0..1；0 保持原间隙，推荐 0.4..0.7）
+        gap-compression 0.45
+
+        // 真 3D 参数：最大旋转倾角（度，范围 0..85；tilt-slide/fold/fan/swivel 生效，推荐 24..40）
+        angle 40.0
+        // 虚拟相机视野角 FOV（度，范围 15..110；越大近大远小透视越强烈，推荐 42..55）
+        fov 80.0
+        // （仅 style "cube"）立方体朝向："outside"（外壁翻转）| "inside"（内壁环绕）
+        cube-side "outside"
+        // （仅 style "tilt-slide"）切换瞬时速度映射到 3D 倾角的灵敏度（范围 0..5，默认 1.0）
+        velocity-tilt 0.8
+
+        // 空间光影与细节润色
+        // 退远/侧倾工作区的景深压暗力度（范围 0..1，推荐 0.25..0.40）
+        dim 1.0
+        // 远景工作区的透明度衰减（范围 0..1；0 保持完全不透明）
+        fade 0.3
+        // 3D 翻转瞬间掠过工作区表面的斜向玻璃高光强度（范围 0..1，推荐 0.10..0.18）
+        sheen 0.5
+        // 切换过程中的动态工作区圆角（逻辑像素，范围 0..128；落位自动无缝归零）
+        corner-radius 18.0
+        // 跨工作区移动/拖拽中的窗口是否保持前景 1.0 比例不被压扁（默认 true）
+        exempt-moving-windows true
+        // 到顶/到底触发橡皮筋边界回弹时，是否联动轻微 3D 反折阻尼倾斜（默认 true）
+        bounce-3d true
+    }
+}
+
+window-rule {
+    match is-active=false
+    // 保留 config.kdl 为各应用设置的不透明度，避免失焦时重复混合。
+    shadow {
+        on
+        softness 0
+        spread 0
+        offset x=0 y=0
+        draw-behind-window false
+        inactive-color "#080B104D"
+    }
+}
+
+window-rule {
+    // 在窗口背景不透明度的基础上叠加玻璃渐变。
+    draw-border-with-background true
+
+    background-effect {
+        tint {
+            to "#1A202B"
+            from "#0E1117"
+            angle 80
+            mode "linear" // linear | radial
+            opacity 0.10
+            linear-size 0.5    // solid start color along 20% of the axis
+            linear-depth 1.0   // start color alpha multiplier (0..1)
+            radial-size 0.8    // solid center color out to 35% of the radius
+            radial-depth 0.9   // center color alpha multiplier (0..1)
+            // 在感知均匀的 Oklab 色彩空间插值渐变，避免 sRGB 中间段发灰 (默认 true)
+            oklab true
+        }
+
+        liquid-glass {
+            // [开关] 在更具体的 window-rule / layer-rule 中写 `off` 可彻底关闭继承的液态玻璃（`on` 重新开启）
+            // （已彻底移除 `preset` 预设功能，所有参数直控、大范围激进可调）
+            on
+
+            // [截面曲线] 统一驱动 Snell 折射与高光法线，四角 C2 连续无 45° 折线：
+            // - "squircle"：Apple 连续曲率凸方圆，内侧隐形融进平面
+            // - "convex"  ：宽幅饱满凸镜穹顶，整条倒角曲率都更明显
+            // - "lip"     ：液滴凹唇弯月面（外沿隆起强内折 + 内侧明显凹槽反折），液态水滴感最强
+            // - "prism"   ：双棱水晶切面（外陡切面 + 内次级聚光棱，呈现双层液态折射环）
+            bevel-profile "prism"
+
+            // 物理倒角宽度，单位逻辑像素（范围 0..256；自动限幅在窗口短半边内，越大边缘透镜带越宽）
+            bevel-px 200.0
+
+            // 物理折射率 IOR（范围 1.0..3.0；水 ~1.33，玻璃 ~1.50，高折水晶 ~1.8~2.4，最高 3.0 极端透镜）
+            ior 3.0
+
+            // 光学玻璃厚度，单位逻辑像素（范围 0..256；直接放大折射光程与背景扭曲幅度）
+            thickness 120.0
+
+            // 折射曲率与弯曲倍率（范围 0.0..5.0；1.0=自然，2.0~3.5=强烈液态透镜，5.0=极端弯曲）
+            refraction-scale 2.0
+
+            // 倒角边缘清晰度（范围 0..1；0=全均匀模糊，1=整个弯月面清晰折射锐利背景，中段自动 4-tap 平滑过渡）
+            bevel-clarity 0.1
+
+            // 物理 Cauchy 光谱色散（范围 0..3.0；蓝光偏折 > 红光；较强时自动启用 5 通道连续彩虹棱镜采样）
+            // 0.3~0.6=精致彩边，0.9~1.6=鲜明水晶棱镜，2.0~3.0=激进虹彩棱镜
+            dispersion 0.05
+
+            // 弯月面边缘色彩溢出饱和度（WWDC25 Color Spill，范围 0.0..3.0；1.0=原色，1.6~2.5=边缘流光溢彩）
+            edge-vibrancy 2.0
+
+            // 整面径向球面透镜放大/收缩（范围 -5.0..5.0；0 关闭；正值凸镜放大中心，负值凹镜内收，全程径向平滑无方框折痕）
+            // 0.5~1.2=明显水珠凸镜，2.0~3.5=强烈鱼眼水滴，5.0=极限水晶球
+            interior-warp 3.0
+
+            // 柔和玻璃微雾乳光（范围 0..2.0；在暗色壁纸上提升实体玻璃感）
+            frost 0.05
+
+            // 外沿定向玻璃高光环宽度，单位逻辑像素（范围 0..24；1.5=极细发丝，2.5~4=立体亮边，6~12=粗发光玻璃边）
+            rim-width 20.0
+
+            // 外沿定向玻璃高光环强度（范围 0..5.0；滤色 Screen 叠加，明亮不刷灰）
+            rim-strength 0.3
+
+            // 薄膜干涉虹彩边缘（范围 0..2.0；0=纯色边，0.3~0.7=精致光学珠光虹彩，1.0~2.0=炫彩水晶霓虹边）
+            rim-iridescence 0.65
+
+            // 弯月面 Schlick Fresnel + 双光源镜面高光强度（范围 0..5.0）
+            specular-strength 0.0
+
+            // 弯月面内侧焦散聚光环强度（范围 0..5.0；让弯曲玻璃边缘产生真实液体聚光提亮环）
+            caustic-strength 0.5
+
+            // 主光源方位角，单位度（范围 0..360，CSS 方向；135=左上主光，235=右上主光，自动在对向产生焦散反光）
+            light-angle 35.0
+
+            // 紧凑背光侧内深度阴影（范围 0..2.0；仅作用于背光侧外沿，增强立体厚度感；0 关闭）
+            inner-shadow 1.15
+
+            // WWDC25 风格明暗自适应（暗背景自动轻抬通透与高光，亮背景自动收敛防刺眼）
+            adaptive-contrast false
+
+            // 指针靠近玻璃边缘时的近场动态点光源反射强度（范围 0..5.0；0 关闭）
+            cursor-glow 1.0
+
+            // 指针近场点光源扩散半径，单位逻辑像素（范围 20..600；同时动态控制重绘裁剪范围）
+            cursor-glow-radius 100.0
+
+            // 窗口获得焦点时的一次性对角双层玻璃扫光强度（范围 0..5.0；0 关闭）
+            focus-shimmer 1.0
+
+            // 窗口顶层高光边环（true=将外沿高光环、虹彩边、指针边光与聚焦扫光绘在窗口表面之上，避免半透明深色底盖暗高光）
+            rim-over-window true
+        }
+    }
+}
+
+window-picker {
+    // Maximum portion of the active output used by the centered window grid.
+    area-width 0.9
+    area-height 0.9
+    max-scale 0.20
+    gap 30
+
+    // 排版模式："grid"（经典网格）| "justified"（等高行紧密排版，混排横竖屏更美观）
+    layout "justified"
+    // 窗口分组："none" | "workspace" | "output"
+    group-by "workspace"
+    // 打开时的默认窗口范围："all" | "workspace" | "output"（支持 Ctrl+Tab 或点击 HUD 实时切换）
+    scope "all"
+    // 显示顶部 Liquid Glass HUD 栏（范围切换、实时计数、`/` 搜索框、聚焦标题、快捷键提示）
+    show-hud true
+    // 左键点击空白背景关闭 Picker
+    click-backdrop-to-close true
+
+    label {
+        letters "ASDFXCREWQ"
+        font "Comic Code"
+        size 15
+        text-color "#D6DEE9"
+        background-color "#141923E0"
+        border-color "#90C1FF"
+        padding-x 14
+        padding-y 7
+        gap 12
+        corner-radius 12
+    }
+
+    // These effects apply to the desktop as a whole; previews and labels stay sharp.
+    backdrop {
+        brightness 1.0
+        color "#0E111733"
+        saturation 1.2
+
+        blur {
+            on
+            passes 2
+            offset 2
+        }
+    }
+
+    // 窗口选择器的打开和关闭时长（毫秒）。
+    animation-ms-open 250
+    animation-ms-close 140
+
+    // 卡片入场错峰间隔（ms）；自动约束在总打开时长的 45% 内，确保所有卡片准时完成
+    stagger-ms 80
+    animation {
+        spring damping-ratio=0.7 stiffness=700 epsilon=0.0001
+    }
+
+    // 预览与应用信息共用圆角玻璃背景。
+    card {
+        corner-radius 18
+        shadow false
+        // 鼠标悬停卡片时的微 3D 视差倾斜与随动玻璃扫光
+        tilt true
+        // 在卡片信息条左侧显示 XDG 应用图标（缺失时自动生成磨砂首字母徽章）
+        show-icons false
+        // 卡片 1px 定向玻璃高光描边色
+        glass-border "#90C1FF44"
+
+        info {
+            font "Comic Code"
+            title-size 13.5
+            app-id-size 16
+            workspace-size 10
+            title-color "#D6DEE9"
+            app-id-color "#90C1FF"
+            workspace-color "#AAB6C4"
+            padding-x 5
+            padding-y 10
+            height 58
+        }
+
+        blur {
+            on
+            passes 1
+            offset 2
+        }
+    }
+
+    // 可选值：hero | pop | slide | drop | burst | vortex | flip | cascade | orbit | wave | zoom | cycle
+    motion {
+        style "cycle"
+    }
+
+    selection {
+        focused-color "#90C1FF"
+        hover-color "#D6DEE9"
+        glow true         // false 关闭光晕
+        // 静止时是否持续呼吸脉冲（false = 动效收敛后 0 FPS 零功耗静默；true = 持续呼吸）
+        glow-pulse true
+    }
+}

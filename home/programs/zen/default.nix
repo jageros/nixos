@@ -106,13 +106,11 @@ panel,
 				mods = [
 					"f4866f39-cfd6-4498-ab92-54213b8279dc" # Animations Plus
 					"4a222d82-2803-4ed2-a390-90abfce4f195" # Back Fwd Always Hidden
-					# "d8b79d4a-6cba-4495-9ff6-d6d30b0e94fe" # Better Active Tab
 					"72f8f48d-86b9-4487-acea-eb4977b18f21" # Better CtrlTab Panel
 					"a6335949-4465-4b71-926c-4a52d34bc9c0" # Better find bar
 					"f7c71d9a-bce2-420f-ae44-a64bd92975ab" # Better unloaded tabs
 					"a5f6a231-e3c8-4ce8-8a8e-3e93efd6adec" # Cleaned url bar
 					"5941aefd-67b0-453d-9b62-9071a31cbb0d" # Smaller Compact Mode
-					# "e51b85e6-cef5-45d4-9fff-6986637974e1" # smaller zen toast popup
 					"642854b5-88b4-4c40-b256-e035532109df" # Transparent Zen
 					"20e8cc78-3dac-4db0-81a4-814672fb50af" # Left Side Glance Buttons
 					"Neo-Zen"

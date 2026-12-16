@@ -1,8 +1,5 @@
 {
-  description = ''
-    Nixy is a NixOS configuration with home-manager, secrets and custom theming all in one place.
-    It's a simple way to manage your system configuration and dotfiles.
-  '';
+  description = "jager-desktop · NixOS with Niri, Noctalia and Home Manager";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -12,7 +9,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-	zen-browser = {
+    zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -35,28 +32,26 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-	xwayland-satellite = {
-		url = "github:Supreeeme/xwayland-satellite";
-		inputs.nixpkgs.follows = "nixpkgs";
-	};
+    xwayland-satellite = {
+      url = "github:Supreeeme/xwayland-satellite";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-	# neovide 二进制由 fork 仓库自带 flake 编译（packages.default /
-	# overlays.default，见 https://github.com/obmutescences/neovide/blob/main/flake.nix）。
-	# 改了 fork 并推送后：nix flake update neovide 再 rebuild。
-	neovide = {
-		url = "github:obmutescences/neovide";
-		inputs.nixpkgs.follows = "nixpkgs";
-	};
+    # Neovide 使用定制分支，由 flake.lock 固定修订。
+    neovide = {
+      url = "github:obmutescences/neovide";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-	loaf = { 
-		url = "github:m-uvex/loaf-fm";
-		inputs.nixpkgs.follows = "nixpkgs";
-	};
+    loaf = {
+      url = "github:m-uvex/loaf-fm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-	ccal = {
-		url = "github:obmutescences/ccal";
-		inputs.nixpkgs.follows = "nixpkgs";
-	};
+    ccal = {
+      url = "github:obmutescences/ccal";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ nixpkgs, qylock, ... }: {
@@ -66,7 +61,7 @@
       modules = [
         inputs.home-manager.nixosModules.home-manager
         qylock.nixosModules.default
-        ./hosts/home-desktop/configuration.nix
+        ./hosts/jager-desktop/configuration.nix
       ];
     };
   };

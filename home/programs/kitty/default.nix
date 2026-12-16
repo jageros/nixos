@@ -25,9 +25,8 @@ in
       "ctrl+tab" = "next_tab";
       "cmd+t" = "new_tab";
     };
-	font.name = "Comic Code";
-	# font.name = "Monofur Nerd font Mono Italic";
-	font.size = 11;
+    font.name = "Comic Code";
+    font.size = 11;
     settings = {
       background_opacity = "0.88";
       scrollback_lines = 10000;
@@ -42,35 +41,31 @@ in
       cursor_shape = "Underline";
       cursor_underline_thickness = 3;
       window_padding_width = 10;
-	  cursor_trail = 1;
-	  # 0 = 每次光标移动都触发 trail，闪电 shader 才能响应逐字输入
-	  cursor_trail_start_threshold = 0;
-	  allow_remote_control = true;
+      cursor_trail = 1;
+      # 0 = 每次光标移动都触发 trail，闪电 shader 才能响应逐字输入
+      cursor_trail_start_threshold = 0;
+      allow_remote_control = true;
     };
-	extraConfig = "
-# MonaspiceRn font settings
-# font_size 11
-# font_family      family='MonaspiceRn Nerd Font Mono' postscript_name=MonaspiceRnNFM-Light style='Light Italic'
-bold_font        auto
-# italic_font      family='MonaspiceRn Nerd Font Mono' style='Light Italic'
-bold_italic_font auto
+    extraConfig = ''
+      bold_font        auto
+      bold_italic_font auto
 
-scrollback_pager nvim -u NONE -R -M -c 'lua require(\"kitty+page\")(INPUT_LINE_NUMBER)' -
-cursor_trail_decay 0.5 1
-map ctrl+f send_key right
-map ctrl+b send_key left
-map ctrl+shift+f show_scrollback
-${passToEditor}
-modify_font cell_width 110%
-modify_font cell_height 4px
-visual_bell_color               none
+      scrollback_pager nvim -u NONE -R -M -c 'lua require("kitty+page")(INPUT_LINE_NUMBER)' -
+      cursor_trail_decay 0.5 1
+      map ctrl+f send_key right
+      map ctrl+b send_key left
+      map ctrl+shift+f show_scrollback
+      ${passToEditor}
+      modify_font cell_width 110%
+      modify_font cell_height 4px
+      visual_bell_color               none
 
-wayland_titlebar_color          system
-macos_titlebar_color            system
+      wayland_titlebar_color          system
+      macos_titlebar_color            system
 
-custom_shaders smooth-cursor-fireworks
+      custom_shaders smooth-cursor-fireworks
 
-include current-theme.conf
-";
+      include current-theme.conf
+    '';
   };
 }

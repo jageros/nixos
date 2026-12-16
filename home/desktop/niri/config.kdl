@@ -1,0 +1,687 @@
+// Reference: https://github.com/YaLTeR/niri/wiki/Configuration
+workspace "browser"
+workspace "term"
+workspace "code"
+workspace "chat"
+
+debug {
+    force-pipewire-invalid-modifier
+    // 未聚焦的窗口需要收到 activated=false，确保微信后台消息通知正常。
+    deactivate-unfocused-windows
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        repeat-delay 200
+        repeat-rate 80
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    mouse {
+    }
+    trackpoint {
+    }
+    warp-mouse-to-focus
+    mod-key "Super"
+}
+
+// 沿用显示器实际输出模式。
+environment {
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    MOZ_ENABLE_WAYLAND "1"
+    NIXOS_OZONE_WL "1"
+    QT_AUTO_SCREEN_SCALE_FACTOR "1"
+    QT_QPA_PLATFORM "wayland;xcb"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    SDL_VIDEODRIVER "wayland"
+    CLUTTER_BACKEND "wayland"
+    GDK_BACKEND "wayland"
+    OZONE_PLATFORM "wayland"
+    EGL_PLATFORM "wayland"
+    WLR_RENDERER_ALLOW_SOFTWARE "1"
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_TYPE  "wayland"
+    XDG_SESSION_DESKTOP "niri"
+
+    XMODIFIERS "@im=fcitx"
+    QT_IM_MODULE "fcitx"
+    SDL_IM_MODULE "fcitx"
+}
+
+// 窗口布局和工作区动画的附加设置见 mix.kdl。
+layout {
+    gaps 4
+    background-color "transparent"
+    preset-column-widths {
+        proportion 0.5
+        proportion 1.0
+    }
+    preset-window-heights {
+        proportion 0.5
+        proportion 1.0
+    }
+    default-column-width {
+        proportion 0.4
+    }
+}
+
+// Noctalia 和 Fcitx5 由 systemd 用户服务启动。
+spawn-at-startup "nsticky"
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
+
+// 窗口与工作区动画
+animations {
+    slowdown 3
+    window-resize {
+        // damping-ratio 回弹幅度，越小越大
+        // stiffness 越大速度越快
+        spring damping-ratio=0.5 stiffness=800 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=0.75 stiffness=523 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=0.75 stiffness=523 epsilon=0.0001
+    }
+
+    workspace-switch {
+        spring damping-ratio=0.55 stiffness=900 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.65 stiffness=923 epsilon=0.001
+    }
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+}
+
+overview {
+    zoom 0.35
+    backdrop-color "#0E11174D"
+    workspace-shadow {
+        off
+        softness 20
+        spread 1
+        offset x=0 y=0
+        color "#080B1099"
+    }
+}
+
+recent-windows {
+    off
+    open-delay-ms 150
+    highlight {
+        urgent-color "#F08787"
+        active-color "#90C1FF"
+        padding 0
+        corner-radius 12
+    }
+    previews {
+        max-height 500
+        max-scale 0.5
+    }
+
+    binds {
+        Alt+Tab         { next-window; }
+        Alt+Shift+Tab   { previous-window; }
+    }
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+xwayland-satellite {
+    path "xwayland-satellite"
+}
+
+blur {
+    passes 2
+    offset 3
+    noise 0.0
+    saturation 1.0
+}
+
+layer-rule{
+    geometry-corner-radius 12
+    place-within-backdrop false
+    background-effect{
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        xray true
+        blur true
+        liquid-glass {
+            bevel-profile "convex"
+            bevel-px 16
+            ior 1.48
+            thickness 20
+            refraction-scale 1.4
+            dispersion 0.25
+        }
+    }
+}
+
+layer-rule {
+    match namespace="^noctalia-(desktop-[^\"]+)$"
+    background-effect {
+        xray true
+        blur true
+        liquid-glass {
+            bevel-profile "lip"
+            bevel-px 22
+            ior 1.65
+            thickness 36
+            refraction-scale 2.0
+            dispersion 0.65
+        }
+    }
+}
+
+layer-rule {
+    match namespace="noctalia-desktop-widget-fancy_audio_visualizer:*"
+    background-effect {
+        xray false
+        blur false
+        liquid-glass {
+            off
+        }
+    }
+}
+
+layer-rule {
+    match namespace="noctalia-desktop-widget-clock:*"
+    background-effect {
+        xray false
+        blur false
+        liquid-glass {
+            off
+        }
+    }
+}
+
+layer-rule {
+    match namespace="noctalia-wallpaper"
+    place-within-backdrop true
+}
+
+window-rule {
+    opacity 0.7
+    background-effect {
+        xray true
+        blur true
+        noise 0.0
+        saturation 2.0
+    }
+
+    popups {
+        opacity 1.0
+        geometry-corner-radius 12
+
+        background-effect {
+            xray true
+            blur true
+            noise 0.0
+            saturation 1.8
+            liquid-glass {
+                bevel-profile "lip"
+                bevel-px 18
+                ior 1.65
+                thickness 28
+                refraction-scale 1.8
+                dispersion 0.5
+            }
+        }
+    }
+}
+
+window-rule {
+    match is-floating=true
+
+    baba-is-float true
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+    tiled-state true
+    draw-border-with-background true
+}
+
+window-rule {
+    open-maximized false
+    open-maximized-to-edges false
+}
+
+window-rule {
+    match app-id="kitty"
+    // Kitty 自行处理背景透明度，保留文字的不透明度。
+    opacity 1.0
+    default-column-width {
+        proportion 0.45
+    }
+}
+
+window-rule {
+    match app-id=r#"^\.blueman-manager-wrapped$"#
+    default-column-width {
+        proportion 0.35
+    }
+    default-window-height { fixed 600; }
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id="blueman-manager"
+    default-column-width {
+        proportion 0.35
+    }
+    default-window-height { fixed 600; }
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id="flameshot"
+    open-floating true
+}
+
+window-rule {
+    match app-id="qt5ct"
+    open-floating true
+}
+
+window-rule {
+    match app-id="qt6ct"
+    open-floating true
+}
+
+window-rule {
+    match app-id="nwg-look"
+    open-floating true
+}
+
+window-rule {
+    match app-id="org.pulseaudio.pavucontrol"
+    open-floating true
+}
+
+window-rule {
+    match app-id="zen-beta"
+    open-on-workspace "browser"
+    popups {
+        geometry-corner-radius 12
+
+        background-effect {
+            xray true
+            saturation 0.5
+        }
+    }
+}
+
+window-rule {
+    match app-id="neovide"
+    open-on-workspace "code"
+    // Neovide 分别控制编辑区与边框透明度。
+    opacity 1.0
+    background-effect {
+        blur true
+        saturation 0.5
+    }
+}
+
+window-rule {
+    match app-id="wechat" title="图片和视频"
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id=r#"wechat"#
+    open-focused false
+    open-on-workspace "chat"
+}
+
+window-rule {
+    match app-id="AppRun" title="Data Synchronization"
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id="" title="flameshot-pin"
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id="qimgv"
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id="loaf"
+    open-floating true
+    open-focused true
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+
+    popups {
+        opacity 1.0
+        geometry-corner-radius 12
+
+        background-effect {
+            xray true
+            blur true
+            noise 0.0
+            saturation 1.0
+            liquid-glass {
+                bevel-profile "lip"
+                bevel-px 18
+                ior 1.65
+                thickness 28
+                refraction-scale 1.8
+            }
+        }
+    }
+}
+
+binds {
+    Mod+Q repeat=false {
+        close-window
+    }
+    Mod+Return repeat=false {
+        spawn "kitty"
+    }
+    Mod+E repeat=false {
+        spawn "loaf"
+    }
+    Mod+F repeat=false {
+        spawn "zen-beta"
+    }
+    Alt {
+        release {
+            spawn "noctalia" "msg" "panel-toggle" "control-center"
+        }
+    }
+    Mod+X repeat=false {
+        spawn "noctalia" "msg" "panel-toggle" "session"
+    }
+    Mod+N repeat=false {
+        spawn "start-neovide"
+    }
+    Mod+SPACE repeat=false allow-inhibiting=false {
+        spawn "noctalia" "msg" "panel-toggle" "launcher"
+    }
+    Mod+ALT+Right repeat=false {
+        spawn "noctalia" "msg" "wallpaper-next"
+    }
+    Mod+ALT+Left repeat=false {
+        spawn "noctalia" "msg" "wallpaper-previous"
+    }
+    Mod+P repeat=false {
+        spawn "screenshot-pin"
+    }
+    Mod+Ctrl+P repeat=false {
+        spawn "flameshot" "gui"
+    }
+    Mod+L allow-inhibiting=false repeat=false {
+        spawn "noctalia" "msg" "session" "lock"
+    }
+    Mod+S repeat=false {
+        spawn "noctalia" "msg" "panel-toggle" "wallpaper"
+    }
+    Mod+Tab repeat=false {
+        toggle-window-picker;
+    }
+    Mod+K repeat=false {
+        spawn "wl-kbptr"
+    }
+    // 为 mini.move 和 Telescope 保留 Alt+K 和 Alt+C。
+    Mod+Alt+K repeat=false {
+        spawn "wl-kbptr" "-o" "modes=tile,click"
+    }
+    Mod+Alt+C repeat=false {
+        spawn "wl-kbptr" "-o" "mode_click.button=right"
+    }
+    Mod+J  {
+        spawn "wlrctl" "pointer" "scroll" "20" "0"
+    }
+    Mod+U  {
+        spawn "wlrctl" "pointer" "scroll" "-20" "0"
+    }
+
+    Mod+A repeat=false {
+        spawn "noctalia" "msg" "panel-toggle" "control-center"
+    }
+    Alt+P repeat=false {
+        spawn "noctalia" "msg" "panel-toggle" "clipboard"
+    }
+
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"
+    }
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"
+    }
+    XF86AudioMute allow-when-locked=true {
+        spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"
+    }
+    XF86AudioMicMute allow-when-locked=true {
+        spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
+    }
+    Mod+Left {
+        focus-column-left
+    }
+    Mod+Right {
+        focus-column-right
+    }
+    Mod+Down {
+        focus-window-down
+    }
+    Mod+Up {
+        focus-window-up
+    }
+    Alt+Tab repeat=false {
+        focus-column-right-or-first
+    }
+    Mod+Ctrl+Down {
+        move-window-down
+    }
+    Mod+Ctrl+Up {
+        move-window-up
+    }
+    Mod+Ctrl+H {
+        move-column-left
+    }
+    Mod+Ctrl+L {
+        move-column-right
+    }
+    Mod+Ctrl+J {
+        move-window-down-or-to-workspace-down
+    }
+    Mod+Ctrl+K {
+        move-window-up-or-to-workspace-up
+    }
+    Mod+Home {
+        focus-column-first
+    }
+    Mod+End {
+        focus-column-last
+    }
+    Mod+Ctrl+Home {
+        move-column-to-first
+    }
+    Mod+Ctrl+End {
+        move-column-to-last
+    }
+    Mod+Ctrl+Page_Down {
+        move-column-to-workspace-down
+    }
+    Mod+Ctrl+Page_Up {
+        move-column-to-workspace-up
+    }
+    Mod+Ctrl+U {
+        move-column-to-workspace-down
+    }
+    Mod+Ctrl+I {
+        move-column-to-workspace-up
+    }
+    Mod+Shift+U {
+        move-workspace-down
+    }
+    Mod+Shift+I {
+        move-workspace-up
+    }
+    // 为切换标签页和 Neovim 的备用文件保留 Ctrl+数字。
+    Mod+1 {
+        focus-workspace 1
+    }
+    Mod+2 {
+        focus-workspace 2
+    }
+    Mod+3 {
+        focus-workspace 3
+    }
+    Mod+4 {
+        focus-workspace 4
+    }
+    Mod+5 {
+        focus-workspace 5
+    }
+    Mod+6 {
+        focus-workspace 6
+    }
+    Mod+7 {
+        focus-workspace 7
+    }
+    Mod+8 {
+        focus-workspace 8
+    }
+    Mod+9 {
+        focus-workspace 9
+    }
+    Mod+Shift+1 {
+        move-column-to-workspace 1
+    }
+    Mod+Shift+2 {
+        move-column-to-workspace 2
+    }
+    Mod+Shift+3 {
+        move-column-to-workspace 3
+    }
+    Mod+Shift+4 {
+        move-column-to-workspace 4
+    }
+    Mod+Shift+5 {
+        move-column-to-workspace 5
+    }
+    Mod+Shift+6 {
+        move-column-to-workspace 6
+    }
+    Mod+Shift+7 {
+        move-column-to-workspace 7
+    }
+    Mod+Shift+8 {
+        move-column-to-workspace 8
+    }
+    Mod+Shift+9 {
+        move-column-to-workspace 9
+    }
+    Mod+BracketLeft {
+        consume-or-expel-window-left
+    }
+    Mod+BracketRight {
+        consume-or-expel-window-right
+    }
+    Mod+Comma {
+        consume-window-into-column
+    }
+    Mod+Period {
+        expel-window-from-column
+    }
+    Mod+W repeat=false {
+        maximize-column
+    }
+    Mod+Shift+W repeat=false {
+        switch-preset-window-height
+    }
+    // 利用其他可见列之外的剩余宽度。
+    Mod+Shift+F repeat=false {
+        fullscreen-window
+    }
+    Mod+C repeat=false {
+        center-column
+    }
+    Mod+Shift+Left {
+        set-column-width "-5%"
+    }
+    Mod+Shift+Right {
+        set-column-width "+5%"
+    }
+    Mod+Shift+Up {
+        set-window-height "-5%"
+    }
+    Mod+Shift+Down {
+        set-window-height "+5%"
+    }
+    Mod+V repeat=false {
+        toggle-window-floating
+    }
+    Mod+Shift+V {
+        switch-focus-between-floating-and-tiling
+    }
+    // 即使应用接管了桌面快捷键，也可以用 Super+Esc 切换接管状态。
+    Mod+Escape allow-inhibiting=false {
+        toggle-keyboard-shortcuts-inhibit
+    }
+    Mod+Shift+E {
+        quit
+    }
+    Ctrl+Alt+Delete {
+        quit
+    }
+    Mod+Shift+P {
+        power-off-monitors
+    }
+}
+
+sounds {
+    on
+    window-open "/home/jager/.config/niri/sounds/open.ogg"
+    window-close "/home/jager/.config/niri/sounds/close.ogg"
+    focus-change "/home/jager/.config/niri/sounds/focus.ogg"
+    workspace-switch "/home/jager/.config/niri/sounds/special_switch.ogg"
+}
+
+include "mix.kdl"
+
+// Noctalia 首次应用配色后生成此文件。
+include "noctalia.kdl" optional=true
+
+include "./animations/ribbons.kdl"
