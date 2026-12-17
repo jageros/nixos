@@ -82,7 +82,7 @@ width = 600
 
 [desktop_widgets]
 schema_version = 2
-widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-0000000000000002", "desktop-widget-0000000000000003" ]
+widget_order = [ "desktop-widget-0000000000000001" ]
 
     [desktop_widgets.grid]
     cell_size = 16
@@ -111,44 +111,6 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
         rotation_speed = 1.3
         sensitivity = 2.5
         visualization_mode = "bars_rings"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000002]
-    box_height = 320.0
-    box_width = 416.0
-    cx = 2272.0
-    cy = 272.0
-    placement_height = 1440.0
-    placement_width = 2560.0
-    rotation = 0.0
-    type = "weather"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
-        background = true
-        background_color = "#141923"
-        background_opacity = 0.84
-        background_padding = 12
-        background_radius = 18
-        color = "secondary"
-        forecast_days = 6
-        shadow = false
-        show_forecast = true
-
-    [desktop_widgets.widget.desktop-widget-0000000000000003]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 2199.0
-    cy = 803.5
-    placement_height = 1440.0
-    placement_width = 2560.0
-    rotation = 0.0
-    type = "calendar"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
-        background = true
-        background_color = "#141923"
-        background_opacity = 0.84
-        background_padding = 18.0
-        background_radius = 18
 
 [dock]
 active_scale = 1.3000000193715096
@@ -356,6 +318,9 @@ edge_smoothness = 0.39999999105930328
 fill_color = "primary"
 transition_duration = 4000
 transition_on_startup = true
+
+    [wallpaper.default]
+    path = "color:#000000"
 
 [widget.launcher]
 glyph = "snowflake"

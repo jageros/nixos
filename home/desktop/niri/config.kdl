@@ -34,7 +34,28 @@ input {
     mod-key "Super"
 }
 
-// 沿用显示器实际输出模式。
+// 按两屏支持的模式识别接口，保留 59.94、239.76 Hz 等实际刷新率。
+// 只指定主屏原点，Niri 会将副屏紧贴缩放后的主屏右侧。
+spawn-sh-at-startup r#"
+    niri msg --json outputs | jq -r '
+        def screen($w; $h; $hz):
+            .[] | select(.logical != null) as $out
+            | [.modes[] | select(.width == $w and .height == $h)]
+            | min_by((.refresh_rate / 1000 - $hz) | fabs)
+            | select(. != null and ((.refresh_rate / 1000 - $hz) | fabs) < 1)
+            | [$out.name, (.refresh_rate / 1000)];
+        [screen(3840; 2160; 60) as $left | screen(1920; 1080; 240) as $right
+            | select($left[0] != $right[0]) | $left + $right]
+        | select(length == 1) | .[0] | @tsv
+    ' | while read -r main main_hz portrait portrait_hz; do
+        niri msg output "$main" mode "3840x2160@$main_hz"
+        niri msg output "$main" position set 0 0
+        niri msg output "$portrait" mode "1920x1080@$portrait_hz"
+        niri msg output "$portrait" transform 90
+        niri msg action focus-monitor "$main"
+    done
+"#
+
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
     MOZ_ENABLE_WAYLAND "1"
