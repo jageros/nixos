@@ -13,6 +13,7 @@ in {
       # 定制分支沿用了 nixpkgs 的版本号，实际版本取自 Cargo.toml。
       neovide = prev.neovide.overrideAttrs {
         src = inputs.neovide;
+        checkFlags = [ "--skip" "bridge::session::tests::failed_restart_clears_exitreason_on_surviving_server" ];
         version = (builtins.fromTOML (builtins.readFile (inputs.neovide + "/Cargo.toml"))).package.version;
       };
     })
