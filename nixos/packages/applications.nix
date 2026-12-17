@@ -22,6 +22,6 @@
     inputs.ccal.packages.${pkgs.stdenv.hostPlatform.system}.default
     wechat
     telegram-desktop
-    feishu
+	clash-verge-rev
   ];
 }
