@@ -1,5 +1,14 @@
 { pkgs, inputs, ... }:
 let
+  # 开发工具链仅安装 1.27.5，沿用 Nixpkgs 的 Go 构建和补丁。
+  goToolchain = pkgs.go_1_27.overrideAttrs (final: _: {
+    version = "1.27.5";
+    src = pkgs.fetchurl {
+      url = "https://go.dev/dl/go${final.version}.src.tar.gz";
+      hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
+    };
+  });
+
   # sqlit 的 Python 环境需要直接包含 MySQL/MariaDB 适配器使用的 pymysql。
   mySqlitTui = pkgs.sqlit-tui.overridePythonAttrs (old: {
     dependencies = (old.dependencies or [ ]) ++ [ pkgs.python3Packages.pymysql ];
@@ -27,7 +36,7 @@ in {
     cmake
     protobuf
     rustup
-    go_1_27
+    goToolchain
 
     # 编辑器、调试与开发工具
     neovim

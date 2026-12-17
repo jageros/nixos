@@ -3,9 +3,19 @@
   home.packages = with pkgs; [ ripgrep tldr sesh ];
 
   home.sessionPath = [ "$HOME/go/bin" ];
+  home.activation.ensureGoBin = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p "$HOME/go/bin"
+  '';
 
   programs.zsh = {
     enable = true;
+    oh-my-zsh = {
+      enable = true;
+      theme = "fino-time";
+      extraConfig = ''
+        zstyle ':omz:lib:*' aliases no
+      '';
+    };
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting = {
@@ -30,6 +40,7 @@
       if [ -f "$HOME/.env.secret" ]; then
         source "$HOME/.env.secret"
       fi
+      export GOPATH="''${GOPATH:-$HOME/go}"
       export PATH="$HOME/.cargo/bin:$PATH"
       export PATH="$HOME/.npm/bin:$PATH"
       export PATH="$HOME/.local/bin:$PATH"
@@ -67,8 +78,14 @@
       vi = "nvim";
       v = "nvim";
       c = "clear";
+      cls = "clear";
       cd = "z";
+      ".." = "cd ..";
+      "。。" = "cd ..";
       ls = "eza --icons=always --no-quotes";
+      # 直接使用 ls，避免 eza 将 -f 和 -h 解释成文件过滤和表头。
+      llf = "command ls -alf";
+      l = "command ls -lh";
       tree = "eza --icons=always --tree --no-quotes";
       sl = "ls";
       open = "${pkgs.xdg-utils}/bin/xdg-open";
@@ -80,9 +97,15 @@
       nbs = "sudo nixos-rebuild boot -L --flake ${config.var.configDirectory}#${config.var.hostname} --show-trace";
       cnf = "cd ${config.var.configDirectory}";
 
+      # 开发工具
+      py = "python3";
+      gp = ''cd "$GOPATH"'';
+      gpb = ''cd "$GOPATH/bin"'';
+      dk = "docker";
+      dp = "docker compose";
+
       # Git
       gcu = "git add . && git commit -m 'Update'";
-      gp = "git push";
       gpl = "git pull";
       gs = "git status";
       gd = "git diff";
