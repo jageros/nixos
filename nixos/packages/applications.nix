@@ -23,6 +23,5 @@
     wechat
     telegram-desktop
     feishu
-    discord
   ];
 }

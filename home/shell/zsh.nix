@@ -89,6 +89,7 @@
       gbr = "git branch";
       gaa = "git add .";
       gcm = "git commit -m";
+	  gst = "git branch -vv && git status -s"
     };
   };
 }
