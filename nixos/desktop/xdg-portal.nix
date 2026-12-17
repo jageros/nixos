@@ -1,11 +1,14 @@
 { lib, pkgs, inputs, ... }:
+let
+  loaf = inputs.loaf.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./loaf.patch ];
+  });
+in
 {
   xdg.portal = {
     enable = true;
     # programs.niri 已经提供 GNOME 和 GTK 后端。
-    extraPortals = [
-      inputs.loaf.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    extraPortals = [ loaf ];
     config = {
       common = {
         default = [ "gtk" ];

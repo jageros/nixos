@@ -22,7 +22,7 @@ nix flake check --no-build
 sudo nixos-rebuild switch --flake .#jager-desktop
 ```
 
-按 `Super + Enter` 打开 Kitty，`Super + N` 打开 Neovide，`Super + 空格` 打开启动器。
+按 `Super + Enter` 打开 Kitty，`Super + N` 打开 Neovide，`Super + 空格` 打开启动器。按 `Super + E` 打开 [Loaf](home/programs/loaf/default.nix) 双栏窗口，左边是下载目录，右边是主目录。
 
 - [常用快捷键](docs/shortcuts.md)涵盖工作区、窗口、截图、终端和编辑器。
 - [开发环境](docs/development.md)介绍 React、TypeScript、Go、调试、格式化和 Git 冲突处理。
@@ -39,7 +39,7 @@ sudo nixos-rebuild switch --flake .#jager-desktop
 | [assets/fonts/](assets/fonts/) | [字体模块](nixos/desktop/fonts.nix)使用的本地字体 |
 | [docs/](docs/) | 安装、操作、开发和维护文档 |
 
-修改桌面时，[Niri 系统模块](nixos/desktop/niri.nix)负责选择并启用合成器，[窗口配置](home/desktop/niri/config.kdl)负责布局和按键，[特效配置](home/desktop/niri/mix.kdl)负责玻璃效果和动画参数。[Noctalia](home/desktop/noctalia/settings.toml)管理状态栏、Dock、壁纸、通知和锁屏。
+修改桌面时，[Niri 系统模块](nixos/desktop/niri.nix)负责选择并启用合成器，[窗口配置](home/desktop/niri/config.kdl)负责布局和按键，[特效配置](home/desktop/niri/mix.kdl)负责玻璃效果和动画参数。[Noctalia](home/desktop/noctalia/settings.toml)管理分段顶栏、Dock、壁纸、通知和锁屏。顶栏左侧显示工作区与窗口标题，右侧显示时间、资源占用、媒体频谱和设备状态。
 
 ## 许可
 

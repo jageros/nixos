@@ -1,0 +1,103 @@
+--- a/qml/main.qml
++++ b/qml/main.qml
+@@ -60,6 +60,9 @@
+
+         property var universal: null
+         property var dirs: ({})
++        // Only the two launch folders get defaults. Never inherit them in
++        // children or write them into the user's saved directory settings.
++        property var launchDirs: ({})
+         // Effective mode for the active folder: "dir" (own set), "universal"
+         // (universal pin) or "parent" (inheriting from an ancestor).
+         property string mode: "parent"
+@@ -96,6 +99,8 @@
+         // entries and absent folders. Null means nothing pinned anywhere
+         // up to the root, i.e. the universal set applies.
+         function resolveEntry(path) {
++            if (!dirs[path] && launchDirs[path])
++                return launchDirs[path];
+             var cur = path;
+             while (cur && cur.length > 0) {
+                 var e = dirs[cur];
+@@ -163,7 +168,7 @@
+         // Inherited scopes stay invisible; resolution lives in resolveEntry.
+         function refreshMode() {
+             var eng = window.engine;
+-            var e = eng && eng.location_kind === "dir" ? dirs[eng.current_path] : null;
++            var e = eng && eng.location_kind === "dir" ? (dirs[eng.current_path] || launchDirs[eng.current_path]) : null;
+             mode = e ? e.mode : ((eng && eng.location_kind === "dir") ? "parent" : "universal");
+         }
+
+@@ -1354,6 +1359,26 @@
+         viewPrefs.load();
+         refreshCutSet();
+         var pending = nativeBridge.takePendingOpen();
++        if (Qt.application.name === "loaf-split" && !portalOnly && !nativeBridge.isAdmin && pending.length === 0) {
++            skipSessionSave = true;
++            sidebar.expanded = true;
++            var home = core.user_dir("HOME");
++            var downloads = core.user_dir("DOWNLOAD");
++            var presets = {};
++            presets[home] = { mode: "dir", prefs: { view: "list", zoom: 2, sort: "name", sortAsc: true,
++                group: "none", groupAsc: true, folders: "first", hidden: true } };
++            if (downloads && downloads !== home)
++                presets[downloads] = { mode: "dir", prefs: { view: "grid", zoom: 2, sort: "modified", sortAsc: false,
++                    group: "modified", groupAsc: true, folders: "first", hidden: false } };
++            viewPrefs.launchDirs = presets;
++            if (downloads && downloads !== home && pane0.engine.set_path(downloads))
++                window.toggleSplit(home);
++            else
++                pane0.engine.set_path(home);
++            viewPrefs.syncAll();
++            globalKeyHandler.forceActiveFocus();
++            return;
++        }
+         // Explicit new-window launches with target paths stay single-tab without overwriting the main session.
+         skipSessionSave = nativeBridge.newWindowOnly && pending.length > 0;
+         var restored = restoreSession(skipSessionSave);
+--- a/src/theme.rs
++++ b/src/theme.rs
+@@ -1071,6 +1071,7 @@
+
+     // JSON palette files, grouped by family so the list stays short.
+     let json_families: &[(&str, &str, &[&str])] = &[
++        ("loaf", "Loaf", &[".config/loaf/colors.json"]),
+         (
+             "quickshell",
+             "Quickshell",
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -348,6 +348,9 @@
+         }
+     };
+     let admin = state::is_effective_root();
++    if args.class == "loaf-split" && args.paths.is_empty() && !args.portal && !admin {
++        let _ = state::SPLIT_WINDOW.set(());
++    }
+     native::ffi::set_application_identity(env!("CARGO_PKG_VERSION"), &args.class);
+     let env_lang = env_language();
+     let language = resolve_language(env_lang.as_deref(), state::get("language").as_deref());
+--- a/src/state.rs
++++ b/src/state.rs
+@@ -59,8 +59,21 @@
+     }
+ }
+
++pub static SPLIT_WINDOW: std::sync::OnceLock<()> = std::sync::OnceLock::new();
++
+ /// Stores a setting (written atomically; unchanged values are not rewritten).
+ pub fn set(key: &str, value: &str) {
++    // Applying pane presets also calls the engine's global preference setters.
++    // Keep their defaults intact, but let explicit per-folder changes persist.
++    if SPLIT_WINDOW.get().is_some()
++        && matches!(
++            key,
++            "view_mode" | "sort_by" | "sort_ascending" | "group_by" | "group_ascending"
++                | "folder_position" | "show_hidden" | "zoomIndex"
++        )
++    {
++        return;
++    }
+     let snapshot = {
+         let mut guard = lock(&SETTINGS);
+         let map = guard.get_or_insert_with(load_settings);

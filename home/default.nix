@@ -15,6 +15,7 @@
     ./programs/git
     ./programs/kitty
     ./programs/lazygit
+    ./programs/loaf
     ./programs/neovide
     ./programs/neovim
     ./programs/wl-kbptr

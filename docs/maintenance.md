@@ -45,12 +45,15 @@ fc-match ':family=AaNLYDSYY (Non-Commercial Use)'
 
 - [Niri 模块](../home/desktop/niri/default.nix)使用系统实际选用的 Niri 校验 KDL，单独部署主配置、特效、动画和声音。[Noctalia](../home/desktop/noctalia/default.nix) 随图形会话启动，首次应用主题后生成 `~/.config/niri/noctalia.kdl`。该文件在第一次启动前可以不存在。
 - 更换开关窗动画时，调整 [config.kdl](../home/desktop/niri/config.kdl) 末尾的动画引用。当前使用 [ribbons.kdl](../home/desktop/niri/animations/ribbons.kdl)，其余可选动画和[音效](../home/desktop/niri/sounds/)一并部署。
-- [状态栏、通知和 OSD](../home/desktop/noctalia/settings.toml) 的背景不透明度为 88%，天气和日历卡片为 84%。桌面使用 12px 普通窗口圆角和 18px 工作区动画圆角。Noctalia 根据壁纸生成主题，[GTK](../home/desktop/gtk/default.nix) 使用 adw-gtk3-dark、Fluent 图标和 Bibata 光标。剪贴板最多保存 500 条，空闲 10 分钟锁屏。
+- [Noctalia 顶栏](../home/desktop/noctalia/settings.toml)高 42 个逻辑像素。两组深色圆角背景的不透明度为 94%，中间透明。工作区随 Niri 动态变化，媒体和电池按实际状态显示。通知和 OSD 的背景不透明度为 88%，天气和日历卡片为 84%。
+- 桌面使用 12px 普通窗口圆角和 18px 工作区动画圆角。Noctalia 根据壁纸生成主题，[GTK](../home/desktop/gtk/default.nix) 使用 adw-gtk3-dark、Fluent 图标和 Bibata 光标。剪贴板最多保存 500 条，空闲 10 分钟锁屏。
 - [Kitty](../home/programs/kitty/default.nix) 使用 Comic Code、[固定配色](../home/programs/kitty/theme.conf)和[着色器](../home/programs/kitty/shaders/)。重开 Kitty 后按 `Ctrl + Shift + F6` 检查配置。Kitty 背景不透明度为 88%，Niri 不额外降低 Kitty 和 Neovide 的整窗不透明度。
 - [Neovide](../home/programs/neovide/default.nix) 开启垂直同步和空闲按需重绘。[编辑器选项](../home/programs/neovim/config/lua/core/options.lua)使用 240 Hz 作为读取不到刷新率时的回退值，失焦定时频率为 10 Hz。活动动画随所在屏幕当前模式运行。4K 屏为 60 Hz，1080p 屏最高 240 Hz，配置不强制切换输出模式。编辑区和外框的不透明度分别为 88% 和 72%。
 
 ## 文件关联与个人数据
 
+- [Loaf 外观](../home/programs/loaf/default.nix)使用独立的冷灰配色，窗口与面板背景的不透明度分别为 72% 和 48%。Home Manager 每次激活都会把外观合并到可写的 `~/.config/loaf/config.json`，保留会话和已有的侧栏、目录、快捷键偏好。应用配置前先关闭 Loaf，更新后重新登录，让文件选择器也加载新版本。
+- `Super + E` 通过 [Loaf 补丁](../nixos/desktop/loaf.patch)打开独立窗口。左侧默认按修改日期分组显示下载目录的缩略图，右侧默认以列表显示主目录和隐藏文件。已有的目录视图优先。未指定 XDG 下载目录时使用 `~/Downloads`，无法打开下载目录时只显示主目录。升级 Loaf 后需检查补丁是否仍能应用。
 - [Loaf](../nixos/desktop/xdg-portal.nix) 负责目录和文件选择器。目录查询应返回 `loaf.desktop`。[Yazi](../home/programs/yazi/yazi.toml) 用 Neovim 编辑文本，用 mpv 播放音视频。其他文件按 [MIME 设置](../home/desktop/mime/default.nix) 分派。常见图片使用 qimgv，GIF 和 WebP 使用 Zen，PDF 使用 Zathura。
 - [Fcitx5 模块](../home/desktop/fcitx5/default.nix)提供雾凇全拼和小鹤双拼，按 `F4` 选择方案。个人词频、设备标识和同步记录留在用户数据目录 `~/.local/share/fcitx5/rime/`，有迁移需要时单独备份。
 - [Zsh](../home/shell/zsh.nix) 和 [Neovide 启动脚本](../home/scripts/launcher.nix)会在文件存在时读取 `~/.env.secret`。该文件只放在本机，使用两种 Shell 都能读取的环境变量赋值语法。

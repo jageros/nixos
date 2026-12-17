@@ -165,7 +165,8 @@ layer-rule{
 }
 
 layer-rule {
-    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    // 分段顶栏的透明留白要透出桌面，避免整条图层都被折射。
+    match namespace="^noctalia-(notification|dock|panel|attached-panel|osd)$"
     background-effect {
         xray true
         blur true
@@ -380,9 +381,18 @@ window-rule {
 }
 
 window-rule {
-    match app-id="loaf"
+    match app-id="^loaf(-split)?$"
     open-floating true
     open-focused true
+    // Loaf 独立混合背景和面板，文字、图标保持清晰。
+    opacity 1.0
+    geometry-corner-radius 24
+}
+
+window-rule {
+    match app-id="^loaf-split$"
+    default-column-width { proportion 0.78; }
+    default-window-height { proportion 0.76; }
 }
 
 window-rule {
@@ -419,7 +429,7 @@ binds {
         spawn "kitty"
     }
     Mod+E repeat=false {
-        spawn "loaf"
+        spawn "loaf" "--class" "loaf-split"
     }
     Mod+F repeat=false {
         spawn "zen-beta"

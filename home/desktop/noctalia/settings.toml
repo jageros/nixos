@@ -9,27 +9,50 @@ blur_intensity = 0.0
 tint_intensity = 0.0
 
 [bar.default]
-background_opacity = 0.88
-border = "primary"
-capsule_fill = "hover"
-capsule_foreground = "primary"
-capsule_thickness = 0.99999998137354851
-center = [ "clock", "date" ]
-color = "on_surface"
-end = [ "tray", "notifications", "clipboard", "bluetooth", "cpu", "ram", "volume", "control-center", "session" ]
-font_weight = 300
-icon_color = "secondary"
-margin_edge = 6
-margin_ends = 6
-padding = 15
-panel_overlap = 2
-radius = 12
-scale = 0.90000000596046448
-start = [ "launcher", "wallpaper", "workspaces", "network_rx", "network_tx" ]
-thickness = 30
+# 背板透明，两端各自绘制背景。中间的空白随标题和媒体内容伸缩。
+position = "top"
+background_opacity = 0.0
+compositor_blur = false
+shadow = false
+concave_edge_corners = false
+radius = 0
+margin_edge = 0
+margin_ends = 0
+padding = 0
+thickness = 42
+capsule_thickness = 1.0
+scale = 1.05
+font_weight = 400
 widget_spacing = 10
+start = [ "group:desktop" ]
+center = []
+end = [ "group:status" ]
+
+    [[bar.default.capsule_group]]
+    id = "desktop"
+    members = [ "launcher", "workspaces", "active_window" ]
+    fill = "#111114"
+    foreground = "#dedee4"
+    opacity = 0.94
+    radius = 16.0
+    padding = 14.0
+    widget_spacing = 14
+
+    [[bar.default.capsule_group]]
+    id = "status"
+    members = [
+        "clock", "cpu", "ram", "network_rx", "network_tx",
+        "media", "audio_visualizer", "tray", "volume", "input_volume",
+        "network", "bluetooth", "notifications", "battery",
+    ]
+    fill = "#111114"
+    foreground = "#dedee4"
+    opacity = 0.94
+    radius = 16.0
+    padding = 14.0
 
     [bar.default.dead_zone.actions]
+    right = "panel-toggle control-center"
     scroll_down = "volume-down 1"
     scroll_up = "volume-up 1"
 
@@ -263,6 +286,8 @@ time_format = "{:%H:%M:%S}"
 
     [shell.panel]
     borders = false
+    # 贴附面板会继承顶栏的全透明背板。
+    control_center_placement = "floating"
     session_placement = "floating"
     shadow = false
     transparency_mode = "glass"
@@ -332,33 +357,89 @@ fill_color = "primary"
 transition_duration = 4000
 transition_on_startup = true
 
+[widget.launcher]
+glyph = "snowflake"
+
+[widget.workspaces]
+style = "focus_hint"
+scale = 1.25
+separator = "  "
+show_labels = false
+show_icons = false
+hide_when_empty = false
+active_pill_size = 1.0
+focused_color = "#c9cdd9"
+occupied_color = "#d6d7df"
+empty_color = "#898b96"
+
+[widget.active_window]
+display = "text_only"
+min_length = 48
+max_length = 180
+title_scroll = "on_hover"
+
 [widget.clock]
-color = "tertiary"
-font_weight = 700
-format = "{:%H:%M:%S}"
+format = "{:%a, %d/%m • %H:%M}"
 
-[widget.network_rx]
-network_speed_compact = true
-scale = 0.90000000000000013
-
-[widget.network_tx]
-network_speed_compact = true
-scale = 0.90000000000000013
+[widget.cpu]
+visualization = "gauge"
+show_value = false
 
 [widget.ram]
 stat = "ram_pct"
+visualization = "gauge"
+show_value = false
+
+[widget.network_rx]
+visualization = "none"
+network_speed_compact = true
+scale = 0.85
+
+[widget.network_tx]
+visualization = "none"
+network_speed_compact = true
+scale = 0.85
+
+[widget.media]
+circular_album_art = true
+hide_when_no_media = true
+max_length = 240
+title_scroll = "on_hover"
+
+[widget.audio_visualizer]
+width = 112
+bands = 22
+centered = true
+show_when_idle = true
+color_1 = "#70717b"
+color_2 = "#c9cdd9"
 
 [widget.tray]
-color = "primary"
 colorize_icons = true
 drawer = true
+detached_panel = true
+drawer_background_opacity = 0.94
+glyph = "chevron-down"
 drawer_columns = 4
 drawer_item_size = 14.0
 hidden = [ "udiskie" ]
-icon_color = "secondary"
 pinned = [ "wechat" ]
-scale = 0.85000000000000009
+scale = 0.85
 
-[widget.workspaces]
-colorize_icons = true
-hide_when_empty = true
+[widget.volume]
+show_label = false
+mute_color = "#b7b8c2"
+
+[widget.input_volume]
+show_label = false
+mute_color = "#b7b8c2"
+
+[widget.network]
+show_label = false
+
+[widget.bluetooth]
+show_label = false
+
+[widget.battery]
+display_mode = "graphic"
+show_label = true

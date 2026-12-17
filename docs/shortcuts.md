@@ -9,15 +9,18 @@
 | 按键 | 操作 |
 | --- | --- |
 | Super + Enter / N | 启动 Kitty / Neovide |
-| Super + E / F | 打开 Loaf / Zen |
+| Super + E | 打开 Loaf 双栏窗口，左侧为下载目录，右侧为主目录 |
+| Super + F | 打开 Zen |
 | Super + 空格 | 打开应用启动器 |
-| Super + A 或轻按 Alt | 控制中心 |
+| Super + A、轻按 Alt 或右击顶栏中间空白 | 控制中心 |
 | Alt + P | 查看剪贴板历史 |
 | Super + P / Super + Ctrl + P | 截图到剪贴板 / 打开 Flameshot |
 | Super + S | 选择壁纸 |
 | Super + Alt + ← / → | 切换到上一张或下一张壁纸 |
 | Super + L / X | 锁屏 / 电源菜单 |
 | Super + Shift + P | 关闭显示器 |
+
+在 Loaf 中，按 `F3` 切换分栏，`F9` 展开或收起侧栏，`Ctrl + H` 切换隐藏文件的显示。
 
 ## 窗口与工作区
 
