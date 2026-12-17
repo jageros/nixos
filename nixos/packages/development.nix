@@ -9,7 +9,7 @@ in {
     inputs.neovide.overlays.default
     (_: prev: {
       # 让系统编辑器、Home Manager 和 Neovide 使用同一版 Neovim。
-      inherit (inputs.neovim-nixpkgs.legacyPackages.${prev.stdenv.hostPlatform.system}) neovim-unwrapped;
+      inherit (inputs.neovim-nixpkgs.legacyPackages.${prev.stdenv.hostPlatform.system}) neovim-unwrapped neovim wrapNeovimUnstable;
       # 定制分支沿用了 nixpkgs 的版本号，实际版本取自 Cargo.toml。
       neovide = prev.neovide.overrideAttrs {
         src = inputs.neovide;
