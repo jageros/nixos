@@ -30,145 +30,15 @@ layout {
         color "#080B1099"
     }
 
+    // 窗口和工作区切换只使用 config.kdl 中的滑动弹簧。
     focus-animation {
-        on
-
-        // 焦点移动时使用一次脉冲，预设参数由下方的缩放与倾斜设置覆盖。
-        mode "impulse"
-
-        preset "tilt"
-
-        duration-ms 300
-        curve "ease-out-cubic"
-
-        disable-on-solo false
-        // 悬浮窗口是否禁用聚焦动画
-        disable-on-floating true
-        // 全屏窗口（视频/游戏）切回时是否禁用，避免缩进露黑边（默认 true）
-        disable-on-fullscreen true
-        // 最大化窗口是否禁用（默认 false）
-        disable-on-maximized false
-        // 新窗口首次打开获焦时是否跳过，避免与窗口打开动画打架（默认 true）
-        disable-on-open true
-        // 切换工作区导致的获焦是否跳过，避免与工作区缩放/3D切换叠加发晕（默认 false）
-        disable-on-workspace-switch false
-        // 快速连按方向键切换焦点时的防抖间隔（ms，默认 35；0 关闭）
-        debounce-ms 35
-
-        // 光影与平滑过渡通道
-        // 获焦瞬间窗口表面亮度微提增益（范围 0..0.5，0 关闭，推荐 0.05..0.10）
-        brightness-pulse 0.1
-        // 窗口透明度过渡时长（毫秒）。
-        opacity-transition-ms 220
-        // 获焦瞬间轻微向上悬浮抬升距离（逻辑像素，范围 -64..64；0 关闭，推荐 3..6）
-        lift 64.0
-
-        scale {
-            // 开启缩放形变
-            on
-
-            // 获焦瞬间的目标缩放比例（1.0 正常，< 1.0 向内收缩再弹回，> 1.0 向外鼓起再弹回）
-            flash-scale 0.5
-
-            // 面积守恒果冻挤压拉伸系数（范围 0..1；0 = 纯等比缩放，0.35..0.6 = Q弹果冻感且不缩小文字）
-            jelly 0.5
-
-            disable-on-solo false
-            disable-on-floating true
-        }
-
-        // 鼠标点击时根据指针所在位置调整倾斜方向。
-        tilt {
-            on
-            // 最大 3D 倾斜角度（度，范围 0..25，推荐 3.0..6.0）
-            angle 20.0
-            // 鼠标点击窗口获焦时，按点击所在的角落产生真实物理下压倾斜（true 开启 / false 仅跟随切换方向）
-            pointer-press true
-        }
-
-        glow {
-            off
-            // 光效形态："ripple"（从窗口边缘向外扩散并淡出的光环）| "pulse"（贴边柔和呼吸辉光）
-            style "pulse"
-            // 光晕颜色（支持十六进制含透明通道或 hsla）
-            color "#90C1FFCC"
-            // 扩散半径（逻辑像素，范围 0..128，推荐 12..22）
-            spread 16.0
-            // 光效强度（范围 0..2，推荐 0.7..1.2）
-            strength 0.85
-        }
+        off
     }
-
-    // 工作区切换时的缩放与景深
     workspace-dip {
-        on
-
-        mode "velocity"
-
-        // 最大下探缩放幅度（范围 0..1；例如 0.06 表示最深缩至 0.94，0.65 表示最深缩至 0.35）
-        strength 0.65
-
-        // 动画时长（ms）与缓动曲线（sync 与 velocity 模式均生效；也可换用 spring，并支持 spring + duration-ms 共存）
-        duration-ms 250
-        curve "ease-out-cubic"
-
-        // 一次跨越多工作区时自动加大景深的系数（范围 0..2；0 关闭，推荐 0.2..0.35）
-        distance-boost 0.2
-        // 连续快速切换工作区时保持在谷底滑行，避免反复从 1.0 重启抽搐（默认 true）
-        cruise-hold true
-        // sync 模式下钟形曲线的谷底峰值位置（范围 0.05..0.95；0.5 = 经典对称 sin，0.35 = 匹配 Spring 速度峰值）
-        peak-position 0.5
-
-        // 缩放下探时工作区动态长出的圆角半径（逻辑像素，范围 0..128）
-        corner-radius 18.0
-        // 缩放时显示的工作区浮空阴影透明度（范围 0..1；复用 overview.workspace-shadow 样式）
-        shadow-opacity 1
-        // 缩放露出底层背景时的轻微压暗力度（范围 0..1）
-        backdrop-dim 0.3
-        // 希区柯克反向景深视差：工作区向内缩时，底层壁纸轻微放大（范围 0.5..1.5；1.0 关闭，推荐 1.03..1.06）
-        backdrop-parallax 1.5
+        off
     }
-
-    // 工作区切换时的 3D 透视
     workspace-switch-3d {
-        on
-
-        style "tilt-slide"
-
-        // 远处工作区基础缩放比例（范围 0..1；1.0 不缩放，越小退得越远；tilt-slide/fan/swivel 生效）
-        depth 0.1
-
-        // 达到最大效果所需距离，单位为屏高（范围 0..10000；1.0 表示距中心 1 屏高即达满效果）
-        radius 1.0
-
-        // 过渡曲线指数（范围 0..10000；1.0 线性，越大越集中在屏幕边缘）
-        curve-power 1.0
-
-        // 切换时自动压缩两工作区之间的空白间隙（范围 0..1；0 保持原间隙，推荐 0.4..0.7）
-        gap-compression 0.45
-
-        // 真 3D 参数：最大旋转倾角（度，范围 0..85；tilt-slide/fold/fan/swivel 生效，推荐 24..40）
-        angle 40.0
-        // 虚拟相机视野角 FOV（度，范围 15..110；越大近大远小透视越强烈，推荐 42..55）
-        fov 80.0
-        // （仅 style "cube"）立方体朝向："outside"（外壁翻转）| "inside"（内壁环绕）
-        cube-side "outside"
-        // （仅 style "tilt-slide"）切换瞬时速度映射到 3D 倾角的灵敏度（范围 0..5，默认 1.0）
-        velocity-tilt 0.8
-
-        // 空间光影与细节润色
-        // 退远/侧倾工作区的景深压暗力度（范围 0..1，推荐 0.25..0.40）
-        dim 1.0
-        // 远景工作区的透明度衰减（范围 0..1；0 保持完全不透明）
-        fade 0.3
-        // 3D 翻转瞬间掠过工作区表面的斜向玻璃高光强度（范围 0..1，推荐 0.10..0.18）
-        sheen 0.5
-        // 切换过程中的动态工作区圆角（逻辑像素，范围 0..128；落位自动无缝归零）
-        corner-radius 18.0
-        // 跨工作区移动/拖拽中的窗口是否保持前景 1.0 比例不被压扁（默认 true）
-        exempt-moving-windows true
-        // 到顶/到底触发橡皮筋边界回弹时，是否联动轻微 3D 反折阻尼倾斜（默认 true）
-        bounce-3d true
+        off
     }
 }
 
