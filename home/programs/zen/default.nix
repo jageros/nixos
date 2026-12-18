@@ -5,6 +5,11 @@
 	];
 	programs.zen-browser = {
 		enable = true;
+		# Firefox 的编辑和浏览器快捷键共用 accel；91 是 Linux 上的 Super。
+		policies.Preferences."ui.key.accelKey" = {
+			Value = 91;
+			Status = "locked";
+		};
 		# Zen 仍在使用旧目录 ~/.zen（HM 默认写 ~/.config/zen，浏览器从不读取）
 		configPath = "${config.home.homeDirectory}/.zen";
 		profiles.default = {
@@ -12,6 +17,23 @@
 			# 清空 settings 让 HM 不生成 user.js；Sine 的受管 mod 自带 no-updates，
 			# 不依赖 sine.engine.auto-update=false。
 			settings = lib.mkForce { };
+			keyboardShortcuts = [
+				# Zen 默认把 Command+S 分给紧凑模式。与原保存网页的组合键互换。
+				{
+					id = "key_savePage";
+					key = "s";
+					modifiers.meta = true;
+				}
+				{
+					id = "zen-compact-mode-toggle";
+					key = "s";
+					modifiers = {
+						meta = true;
+						alt = true;
+						shift = true;
+					};
+				}
+			];
 			# 下面 CSS 顶格写：Nix 缩进字符串只剥离空格缩进（tab 不算），
 			# 顶格可保证生成内容与原来的 userChrome.css 一致（HM 会多补一个
 			# 末尾换行，对 CSS 无影响）。

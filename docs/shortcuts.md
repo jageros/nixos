@@ -4,21 +4,23 @@
 
 ## Niri 与 Noctalia
 
-`Super` 对应键盘上的 Windows 键。完整桌面绑定见 [config.kdl](../home/desktop/niri/config.kdl)。
+`⌘` 对应 Linux 的 `Super`，即 Apple 键盘的 Command 或 PC 键盘的 Win。Apple 键盘的 Option 对应 `Alt`。完整桌面绑定见 [config.kdl](../home/desktop/niri/config.kdl)。
 
 | 按键 | 操作 |
 | --- | --- |
-| Super + Enter / N | 启动 Kitty / Neovide |
-| Super + E | 打开 Loaf 双栏窗口，左侧为下载目录，右侧为主目录 |
-| Super + F | 打开 Zen |
-| Super + 空格 | 打开应用启动器 |
-| Super + A、轻按 Alt 或右击顶栏中间空白 | 控制中心 |
+| ⌘ + Enter | 启动 Kitty |
+| Ctrl + Alt + N / F | 启动 Neovide / Zen |
+| Ctrl + Alt + E | 打开 Loaf 双栏窗口，左侧为下载目录，右侧为主目录 |
+| ⌘ + 空格 | 打开应用启动器 |
+| Ctrl + Alt + A、轻按 Alt 或右击顶栏中间空白 | 控制中心 |
 | Alt + P | 查看剪贴板历史 |
-| Super + P / Super + Ctrl + P | 截图到剪贴板 / 打开 Flameshot |
-| Super + S | 选择壁纸 |
-| Super + Alt + ← / → | 切换到上一张或下一张壁纸 |
-| Super + L / X | 锁屏 / 电源菜单 |
-| Super + Shift + P | 关闭显示器 |
+| ⌘ + Shift + 3 / 4 | 截取当前屏幕 / 打开 Niri 选区截图 |
+| Ctrl + Alt + P / Ctrl + Alt + Shift + P | 选区截图到剪贴板 / 打开 Flameshot |
+| Ctrl + Alt + S | 选择壁纸 |
+| Ctrl + Alt + Shift + Page Up / Page Down | 切换到上一张 / 下一张壁纸 |
+| Ctrl + ⌘ + Q | 锁屏 |
+| Ctrl + Alt + X | 打开电源菜单 |
+| Ctrl + Alt + Shift + O | 关闭显示器 |
 
 在 Loaf 中，按 `F3` 切换分栏，`F9` 展开或收起侧栏，`Ctrl + H` 切换隐藏文件的显示。
 
@@ -26,19 +28,21 @@
 
 | 按键 | 操作 |
 | --- | --- |
-| Super + Tab | 打开窗口选择器 |
-| Super + 方向键 | 左右切换列，上下切换同列窗口 |
-| Super + 1–9 | 切换工作区 |
-| Super + Shift + 1–9 | 将当前列移到对应工作区 |
-| Super + Ctrl + H / L | 将当前列左移或右移 |
-| Super + Ctrl + ↑ / ↓ | 在当前列移动窗口 |
-| Super + Shift + 方向键 | 左右调整列宽，上下调整窗口高度 |
-| Super + W / Super + Shift + F | 最大化当前列 / 切换全屏 |
-| Super + V | 切换平铺和浮动 |
-| Super + C / Q | 居中当前列 / 关闭窗口 |
-| Super + K | 用字母标签定位并左键点击 |
-| Super + Alt + K / C | 用网格定位并左键点击 / 用字母标签定位并右键点击 |
-| Super + J / U | 通过 wlrctl 滚动 |
+| ⌘ + Tab / ⌘ + Shift + Tab | 按最近使用顺序向前 / 向后切换窗口 |
+| ⌘ + 反引号 / ⌘ + Shift + 反引号 | 在当前应用的窗口间向前 / 向后切换 |
+| Ctrl + Alt + Tab | 打开窗口选择器 |
+| Ctrl + Alt + 方向键 | 左右切换列，上下切换同列窗口 |
+| Ctrl + Alt + 1–9 | 切换工作区 |
+| Ctrl + Alt + Shift + 1–9 | 将当前列移到对应工作区 |
+| Ctrl + Alt + Shift + 方向键 | 左右移动当前列，上下移动同列窗口 |
+| Ctrl + Alt + H / L | 缩小 / 增大当前列的宽度 |
+| Ctrl + Alt + K / J | 缩小 / 增大当前窗口的高度 |
+| Ctrl + Alt + W / Ctrl + Alt + Shift + F | 最大化当前列 / 切换全屏 |
+| Ctrl + Alt + V | 切换平铺和浮动 |
+| Ctrl + Alt + C / Q | 居中当前列 / 关闭窗口 |
+| Ctrl + Alt + M | 用字母标签定位并左键点击 |
+| Ctrl + Alt + Shift + M / C | 用网格定位并左键点击 / 用字母标签定位并右键点击 |
+| Ctrl + Alt + D / B | 通过 wlrctl 向下 / 向上滚动 |
 
 ## Kitty、Zsh 和中文输入
 
@@ -46,11 +50,33 @@
 
 | 按键 | 操作 |
 | --- | --- |
+| ⌘ + C / V | 复制终端选区 / 粘贴系统剪贴板 |
+| ⌘ + T / W | 新建 / 关闭 Kitty 标签页 |
+| ⌘ + N / ⌘ + Shift + W | 新建 / 关闭 Kitty 窗口 |
+| ⌘ + Shift + [ / ] | 切换到上一 / 下一标签页 |
 | Ctrl + Tab | 切换 Kitty 标签页 |
+| Ctrl + C | 中断终端中的前台命令 |
 | Ctrl + Shift + F | 在 Zsh 中查看终端滚动历史，在编辑器内搜索当前文件 |
 | Ctrl + Shift + F6 | 检查 Kitty 生效的配置 |
 | Ctrl + 空格 | 切换输入法 |
 | F4 | 使用 Rime 时选择雾凇全拼或小鹤双拼 |
+
+## Zen
+
+Zen 内建快捷键的主修饰键是 `⌘`。站点和扩展自行处理的快捷键取决于各自的设置。
+
+| 按键 | 操作 |
+| --- | --- |
+| ⌘ + C / X / V | 复制 / 剪切 / 粘贴 |
+| ⌘ + A / Z / ⌘ + Shift + Z | 全选 / 撤销 / 重做 |
+| ⌘ + T / W / N | 新建标签页 / 关闭标签页 / 新建窗口 |
+| ⌘ + Shift + T | 恢复最近关闭的标签页 |
+| ⌘ + L / F | 聚焦地址栏 / 在页面内查找 |
+| ⌘ + R / S / P | 刷新 / 保存网页 / 打印 |
+| ⌘ + [ / ] | 后退 / 前进 |
+| ⌘ + Alt + Shift + S | 切换紧凑模式 |
+
+应用这份配置前先完全退出 Zen，让 Home Manager 能更新配置文件中的快捷键。
 
 ## Neovim 与 Neovide
 

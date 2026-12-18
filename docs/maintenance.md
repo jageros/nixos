@@ -53,7 +53,7 @@ fc-match ':family=AaNLYDSYY (Non-Commercial Use)'
 ## 文件关联与个人数据
 
 - [Loaf 外观](../home/programs/loaf/default.nix)使用独立的冷灰配色，窗口与面板背景的不透明度分别为 72% 和 48%。Home Manager 每次激活都会把外观合并到可写的 `~/.config/loaf/config.json`，保留会话和已有的侧栏、目录、快捷键偏好。应用配置前先关闭 Loaf，更新后重新登录，让文件选择器也加载新版本。
-- `Super + E` 通过 [Loaf 补丁](../nixos/desktop/loaf.patch)打开独立窗口。左侧默认按修改日期分组显示下载目录的缩略图，右侧默认以列表显示主目录和隐藏文件。已有的目录视图优先。未指定 XDG 下载目录时使用 `~/Downloads`，无法打开下载目录时只显示主目录。升级 Loaf 后需检查补丁是否仍能应用。
+- `Ctrl + Alt + E` 通过 [Loaf 补丁](../nixos/desktop/loaf.patch)打开独立窗口。左侧默认按修改日期分组显示下载目录的缩略图，右侧默认以列表显示主目录和隐藏文件。已有的目录视图优先。未指定 XDG 下载目录时使用 `~/Downloads`，无法打开下载目录时只显示主目录。升级 Loaf 后需检查补丁是否仍能应用。
 - [Loaf](../nixos/desktop/xdg-portal.nix) 负责目录和文件选择器。目录查询应返回 `loaf.desktop`。[Yazi](../home/programs/yazi/yazi.toml) 用 Neovim 编辑文本，用 mpv 播放音视频。其他文件按 [MIME 设置](../home/desktop/mime/default.nix) 分派。常见图片使用 qimgv，GIF 和 WebP 使用 Zen，PDF 使用 Zathura。
 - [Fcitx5 模块](../home/desktop/fcitx5/default.nix)提供雾凇全拼和小鹤双拼，按 `F4` 选择方案。个人词频、设备标识和同步记录留在用户数据目录 `~/.local/share/fcitx5/rime/`，有迁移需要时单独备份。
 - [Zsh](../home/shell/zsh.nix) 和 [Neovide 启动脚本](../home/scripts/launcher.nix)会在文件存在时读取 `~/.env.secret`。该文件只放在本机，使用两种 Shell 都能读取的环境变量赋值语法。

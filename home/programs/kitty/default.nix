@@ -23,7 +23,14 @@ in
     enable = true;
     keybindings = {
       "ctrl+tab" = "next_tab";
-      "cmd+t" = "new_tab";
+      "super+c" = "copy_to_clipboard";
+      "super+v" = "paste_from_clipboard";
+      "super+t" = "new_tab";
+      "super+w" = "close_tab";
+      "super+n" = "new_os_window";
+      "super+shift+w" = "close_os_window";
+      "super+shift+[" = "previous_tab";
+      "super+shift+]" = "next_tab";
     };
     font.name = "Comic Code";
     font.size = 11;

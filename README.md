@@ -22,7 +22,7 @@ nix flake check --no-build
 sudo nixos-rebuild switch --flake .#jager-desktop
 ```
 
-按 `Super + Enter` 打开 Kitty，`Super + N` 打开 Neovide，`Super + 空格` 打开启动器。按 `Super + E` 打开 [Loaf](home/programs/loaf/default.nix) 双栏窗口，左边是下载目录，右边是主目录。
+按 `⌘ + Enter` 打开 Kitty，`Ctrl + Alt + N` 打开 Neovide，`⌘ + 空格` 打开启动器。按 `Ctrl + Alt + E` 打开 [Loaf](home/programs/loaf/default.nix) 双栏窗口，左边是下载目录，右边是主目录。这里的 `⌘` 对应 Linux 的 `Super` 键。
 
 - [常用快捷键](docs/shortcuts.md)涵盖工作区、窗口、截图、终端和编辑器。
 - [开发环境](docs/development.md)介绍 React、TypeScript、Go、调试、格式化和 Git 冲突处理。

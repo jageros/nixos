@@ -51,7 +51,8 @@ spawn-sh-at-startup r#"
         niri msg output "$main" mode "3840x2160@$main_hz"
         niri msg output "$main" position set 0 0
         niri msg output "$portrait" mode "1920x1080@$portrait_hz"
-        niri msg output "$portrait" transform 90
+        # Niri 的角度按逆时针定义，270° 对应顺时针 90°。
+        niri msg output "$portrait" transform 270
         niri msg action focus-monitor "$main"
     done
 "#
@@ -141,7 +142,6 @@ overview {
 }
 
 recent-windows {
-    off
     open-delay-ms 150
     highlight {
         urgent-color "#F08787"
@@ -155,8 +155,10 @@ recent-windows {
     }
 
     binds {
-        Alt+Tab         { next-window; }
-        Alt+Shift+Tab   { previous-window; }
+        Mod+Tab         { next-window; }
+        Mod+Shift+Tab   { previous-window; }
+        Mod+grave       { next-window filter="app-id"; }
+        Mod+Shift+grave { previous-window filter="app-id"; }
     }
 }
 
@@ -443,16 +445,16 @@ window-rule {
 }
 
 binds {
-    Mod+Q repeat=false {
+    Ctrl+Alt+Q repeat=false {
         close-window
     }
     Mod+Return repeat=false {
         spawn "kitty"
     }
-    Mod+E repeat=false {
+    Ctrl+Alt+E repeat=false {
         spawn "loaf" "--class" "loaf-split"
     }
-    Mod+F repeat=false {
+    Ctrl+Alt+F repeat=false {
         spawn "zen-beta"
     }
     Alt {
@@ -460,54 +462,59 @@ binds {
             spawn "noctalia" "msg" "panel-toggle" "control-center"
         }
     }
-    Mod+X repeat=false {
+    Ctrl+Alt+X repeat=false {
         spawn "noctalia" "msg" "panel-toggle" "session"
     }
-    Mod+N repeat=false {
+    Ctrl+Alt+N repeat=false {
         spawn "start-neovide"
     }
     Mod+SPACE repeat=false allow-inhibiting=false {
         spawn "noctalia" "msg" "panel-toggle" "launcher"
     }
-    Mod+ALT+Right repeat=false {
+    Ctrl+Alt+Shift+Page_Down repeat=false {
         spawn "noctalia" "msg" "wallpaper-next"
     }
-    Mod+ALT+Left repeat=false {
+    Ctrl+Alt+Shift+Page_Up repeat=false {
         spawn "noctalia" "msg" "wallpaper-previous"
     }
-    Mod+P repeat=false {
+    Mod+Shift+3 repeat=false {
+        screenshot-screen show-pointer=false
+    }
+    Mod+Shift+4 repeat=false {
+        screenshot show-pointer=false
+    }
+    Ctrl+Alt+P repeat=false {
         spawn "screenshot-pin"
     }
-    Mod+Ctrl+P repeat=false {
+    Ctrl+Alt+Shift+P repeat=false {
         spawn "flameshot" "gui"
     }
-    Mod+L allow-inhibiting=false repeat=false {
+    Mod+Ctrl+Q allow-inhibiting=false repeat=false {
         spawn "noctalia" "msg" "session" "lock"
     }
-    Mod+S repeat=false {
+    Ctrl+Alt+S repeat=false {
         spawn "noctalia" "msg" "panel-toggle" "wallpaper"
     }
-    Mod+Tab repeat=false {
+    Ctrl+Alt+Tab repeat=false {
         toggle-window-picker;
     }
-    Mod+K repeat=false {
+    Ctrl+Alt+M repeat=false {
         spawn "wl-kbptr"
     }
-    // 为 mini.move 和 Telescope 保留 Alt+K 和 Alt+C。
-    Mod+Alt+K repeat=false {
+    Ctrl+Alt+Shift+M repeat=false {
         spawn "wl-kbptr" "-o" "modes=tile,click"
     }
-    Mod+Alt+C repeat=false {
+    Ctrl+Alt+Shift+C repeat=false {
         spawn "wl-kbptr" "-o" "mode_click.button=right"
     }
-    Mod+J  {
+    Ctrl+Alt+D {
         spawn "wlrctl" "pointer" "scroll" "20" "0"
     }
-    Mod+U  {
+    Ctrl+Alt+B {
         spawn "wlrctl" "pointer" "scroll" "-20" "0"
     }
 
-    Mod+A repeat=false {
+    Ctrl+Alt+A repeat=false {
         spawn "noctalia" "msg" "panel-toggle" "control-center"
     }
     Alt+P repeat=false {
@@ -526,178 +533,178 @@ binds {
     XF86AudioMicMute allow-when-locked=true {
         spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
     }
-    Mod+Left {
+    Ctrl+Alt+Left {
         focus-column-left
     }
-    Mod+Right {
+    Ctrl+Alt+Right {
         focus-column-right
     }
-    Mod+Down {
+    Ctrl+Alt+Down {
         focus-window-down
     }
-    Mod+Up {
+    Ctrl+Alt+Up {
         focus-window-up
     }
-    Alt+Tab repeat=false {
+    Ctrl+Alt+grave repeat=false {
         focus-column-right-or-first
     }
-    Mod+Ctrl+Down {
+    Ctrl+Alt+Shift+Down {
         move-window-down
     }
-    Mod+Ctrl+Up {
+    Ctrl+Alt+Shift+Up {
         move-window-up
     }
-    Mod+Ctrl+H {
+    Ctrl+Alt+Shift+Left {
         move-column-left
     }
-    Mod+Ctrl+L {
+    Ctrl+Alt+Shift+Right {
         move-column-right
     }
-    Mod+Ctrl+J {
+    Ctrl+Alt+Shift+J {
         move-window-down-or-to-workspace-down
     }
-    Mod+Ctrl+K {
+    Ctrl+Alt+Shift+K {
         move-window-up-or-to-workspace-up
     }
-    Mod+Home {
+    Ctrl+Alt+Home {
         focus-column-first
     }
-    Mod+End {
+    Ctrl+Alt+End {
         focus-column-last
     }
-    Mod+Ctrl+Home {
+    Ctrl+Alt+Shift+Home {
         move-column-to-first
     }
-    Mod+Ctrl+End {
+    Ctrl+Alt+Shift+End {
         move-column-to-last
     }
-    Mod+Ctrl+Page_Down {
+    Ctrl+Alt+Page_Down {
         move-column-to-workspace-down
     }
-    Mod+Ctrl+Page_Up {
+    Ctrl+Alt+Page_Up {
         move-column-to-workspace-up
     }
-    Mod+Ctrl+U {
+    Ctrl+Alt+U {
         move-column-to-workspace-down
     }
-    Mod+Ctrl+I {
+    Ctrl+Alt+I {
         move-column-to-workspace-up
     }
-    Mod+Shift+U {
+    Ctrl+Alt+Shift+U {
         move-workspace-down
     }
-    Mod+Shift+I {
+    Ctrl+Alt+Shift+I {
         move-workspace-up
     }
     // 为切换标签页和 Neovim 的备用文件保留 Ctrl+数字。
-    Mod+1 {
+    Ctrl+Alt+1 {
         focus-workspace 1
     }
-    Mod+2 {
+    Ctrl+Alt+2 {
         focus-workspace 2
     }
-    Mod+3 {
+    Ctrl+Alt+3 {
         focus-workspace 3
     }
-    Mod+4 {
+    Ctrl+Alt+4 {
         focus-workspace 4
     }
-    Mod+5 {
+    Ctrl+Alt+5 {
         focus-workspace 5
     }
-    Mod+6 {
+    Ctrl+Alt+6 {
         focus-workspace 6
     }
-    Mod+7 {
+    Ctrl+Alt+7 {
         focus-workspace 7
     }
-    Mod+8 {
+    Ctrl+Alt+8 {
         focus-workspace 8
     }
-    Mod+9 {
+    Ctrl+Alt+9 {
         focus-workspace 9
     }
-    Mod+Shift+1 {
+    Ctrl+Alt+Shift+1 {
         move-column-to-workspace 1
     }
-    Mod+Shift+2 {
+    Ctrl+Alt+Shift+2 {
         move-column-to-workspace 2
     }
-    Mod+Shift+3 {
+    Ctrl+Alt+Shift+3 {
         move-column-to-workspace 3
     }
-    Mod+Shift+4 {
+    Ctrl+Alt+Shift+4 {
         move-column-to-workspace 4
     }
-    Mod+Shift+5 {
+    Ctrl+Alt+Shift+5 {
         move-column-to-workspace 5
     }
-    Mod+Shift+6 {
+    Ctrl+Alt+Shift+6 {
         move-column-to-workspace 6
     }
-    Mod+Shift+7 {
+    Ctrl+Alt+Shift+7 {
         move-column-to-workspace 7
     }
-    Mod+Shift+8 {
+    Ctrl+Alt+Shift+8 {
         move-column-to-workspace 8
     }
-    Mod+Shift+9 {
+    Ctrl+Alt+Shift+9 {
         move-column-to-workspace 9
     }
-    Mod+BracketLeft {
+    Ctrl+Alt+BracketLeft {
         consume-or-expel-window-left
     }
-    Mod+BracketRight {
+    Ctrl+Alt+BracketRight {
         consume-or-expel-window-right
     }
-    Mod+Comma {
+    Ctrl+Alt+Comma {
         consume-window-into-column
     }
-    Mod+Period {
+    Ctrl+Alt+Period {
         expel-window-from-column
     }
-    Mod+W repeat=false {
+    Ctrl+Alt+W repeat=false {
         maximize-column
     }
-    Mod+Shift+W repeat=false {
+    Ctrl+Alt+Shift+W repeat=false {
         switch-preset-window-height
     }
     // 利用其他可见列之外的剩余宽度。
-    Mod+Shift+F repeat=false {
+    Ctrl+Alt+Shift+F repeat=false {
         fullscreen-window
     }
-    Mod+C repeat=false {
+    Ctrl+Alt+C repeat=false {
         center-column
     }
-    Mod+Shift+Left {
+    Ctrl+Alt+H {
         set-column-width "-5%"
     }
-    Mod+Shift+Right {
+    Ctrl+Alt+L {
         set-column-width "+5%"
     }
-    Mod+Shift+Up {
+    Ctrl+Alt+K {
         set-window-height "-5%"
     }
-    Mod+Shift+Down {
+    Ctrl+Alt+J {
         set-window-height "+5%"
     }
-    Mod+V repeat=false {
+    Ctrl+Alt+V repeat=false {
         toggle-window-floating
     }
-    Mod+Shift+V {
+    Ctrl+Alt+Shift+V {
         switch-focus-between-floating-and-tiling
     }
     // 即使应用接管了桌面快捷键，也可以用 Super+Esc 切换接管状态。
     Mod+Escape allow-inhibiting=false {
         toggle-keyboard-shortcuts-inhibit
     }
-    Mod+Shift+E {
+    Ctrl+Alt+Shift+E {
         quit
     }
     Ctrl+Alt+Delete {
         quit
     }
-    Mod+Shift+P {
+    Ctrl+Alt+Shift+O {
         power-off-monitors
     }
 }
