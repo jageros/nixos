@@ -1,4 +1,4 @@
-# 安装 jager-desktop
+# 安装 jager-nixos
 
 [返回首页](../README.md) · [日常维护](maintenance.md)
 
@@ -14,15 +14,15 @@ findmnt -R /mnt
 swapon --show
 ```
 
-[仓库中的硬件配置](../hosts/jager-desktop/hardware-configuration.nix)是安装模板，预设 `nixos`、`ESP` 卷标和 Btrfs 的 `root`、`home`、`nix` 子卷。第一次安装时按实际挂载情况生成配置。若已有实机配置，先比较两份内容，保留需要的手工设置。
+[仓库中的硬件配置](../hosts/jager-nixos/hardware-configuration.nix)是安装模板，预设 `nixos`、`ESP` 卷标和 Btrfs 的 `root`、`home`、`nix` 子卷。第一次安装时按实际挂载情况生成配置。若已有实机配置，先比较两份内容，保留需要的手工设置。
 
 ```sh
 sudo nixos-generate-config --root /mnt --show-hardware-config > hardware-configuration.nix.tmp &&
-  mv hardware-configuration.nix.tmp hosts/jager-desktop/hardware-configuration.nix
-cat hosts/jager-desktop/hardware-configuration.nix
+  mv hardware-configuration.nix.tmp hosts/jager-nixos/hardware-configuration.nix
+cat hosts/jager-nixos/hardware-configuration.nix
 ```
 
-核对文件系统、UUID、EFI 挂载点、交换设备和必要的内核模块。[主机入口](../hosts/jager-desktop/configuration.nix)另行加载 NVIDIA 配置和 Intel 微码。
+核对文件系统、UUID、EFI 挂载点、交换设备和必要的内核模块。[主机入口](../hosts/jager-nixos/configuration.nix)另行加载 NVIDIA 配置和 Intel 微码。
 
 ## 2. 检查并安装
 
@@ -30,7 +30,7 @@ Git 工作区中的 Flake 需要能读取新增模块和资源。用 `git status
 
 ```sh
 nix flake check --no-build
-sudo nixos-install --flake .#jager-desktop
+sudo nixos-install --flake .#jager-nixos
 ```
 
 安装成功后，重启前为普通用户设置密码。仓库没有预设登录密码。
@@ -41,7 +41,7 @@ sudo nixos-enter --root /mnt -c 'passwd jager'
 
 ## 3. 首次登录
 
-保留包含实机硬件配置的仓库副本，放到新系统的 `/home/jager/.config/nixos` 并确保用户 `jager` 可写。Zsh 的 `cnf` 和 `nbs` 使用[主机变量](../hosts/jager-desktop/variables.nix)中的这个位置。Git 提交邮箱需要单独设置。
+保留包含实机硬件配置的仓库副本，放到新系统的 `/home/jager/.config/nixos` 并确保用户 `jager` 可写。Zsh 的 `cnf` 和 `nbs` 使用[主机变量](../hosts/jager-nixos/variables.nix)中的这个位置。Git 提交邮箱需要单独设置。
 
 登录 Niri 后按 `Super + Enter` 打开 Kitty，检查显卡驱动、实际显示模式和失败的服务。
 

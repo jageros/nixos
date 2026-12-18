@@ -1,5 +1,5 @@
 {
-  description = "jager-desktop · NixOS with Niri, Noctalia and Home Manager";
+  description = "jager-nixos · NixOS with Niri, Noctalia and Home Manager";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -55,13 +55,13 @@
   };
 
   outputs = inputs@{ nixpkgs, qylock, ... }: {
-    nixosConfigurations.jager-desktop = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.jager-nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         inputs.home-manager.nixosModules.home-manager
         qylock.nixosModules.default
-        ./hosts/jager-desktop/configuration.nix
+        ./hosts/jager-nixos/configuration.nix
       ];
     };
   };

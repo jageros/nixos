@@ -4,29 +4,29 @@
 
 ## 日常构建
 
-`cnf` 进入 `~/.config/nixos`。系统和 Home Manager 共用 `jager-desktop`，在仓库根目录检查和构建即可。
+`cnf` 进入 `~/.config/nixos`。系统和 Home Manager 共用 `jager-nixos`，在仓库根目录检查和构建即可。
 
 ```sh
 git status --short
 git diff --check
 nix flake check --no-build
-sudo nixos-rebuild build --flake .#jager-desktop
+sudo nixos-rebuild build --flake .#jager-nixos
 ```
 
 检查未跟踪文件时，只将需要部署的配置纳入 Git。可选以下任一应用方式。
 
 | 目的 | 命令 |
 | --- | --- |
-| 临时试用，重启后仍进入原引导版本 | `sudo nixos-rebuild test --flake .#jager-desktop` |
-| 立即切换并设为引导默认项 | `sudo nixos-rebuild switch --flake .#jager-desktop` |
-| 下次启动时应用 | `nbs` 或 `sudo nixos-rebuild boot --flake .#jager-desktop` |
+| 临时试用，重启后仍进入原引导版本 | `sudo nixos-rebuild test --flake .#jager-nixos` |
+| 立即切换并设为引导默认项 | `sudo nixos-rebuild switch --flake .#jager-nixos` |
+| 下次启动时应用 | `nbs` 或 `sudo nixos-rebuild boot --flake .#jager-nixos` |
 | 切回上一系统代 | `sudo nixos-rebuild switch --rollback` |
 
 如果图形登录失败，可在 systemd-boot 菜单选择较早的可用系统代。检查 [引导设置](../nixos/system/boot.nix)、[NVIDIA 设置](../nixos/hardware/nvidia.nix) 和 [SDDM 会话](../nixos/desktop/sddm.nix)。系统回退不会撤销仓库里的编辑。
 
 ## 版本与更新
 
-- [主机变量](../hosts/jager-desktop/variables.nix)默认关闭自动升级，开启 [Nix 定期清理](../nixos/system/nix.nix)。[登录资源限制](../nixos/system/limits.nix)和[音频参数](../nixos/hardware/audio.nix)独立管理。
+- [主机变量](../hosts/jager-nixos/variables.nix)默认关闭自动升级，开启 [Nix 定期清理](../nixos/system/nix.nix)。[登录资源限制](../nixos/system/limits.nix)和[音频参数](../nixos/hardware/audio.nix)独立管理。
 - [flake.nix](../flake.nix) 用独立的 `neovim-nixpkgs` 修订固定 Neovim，用发布标签固定 Noctalia。先调整目标修订或标签，再在仓库根目录按需执行 `nix flake update neovim-nixpkgs noctalia`。更新 Niri 或 Neovide 定制分支时分别指定 `niri` 或 `neovide`。
 - 检查 `git diff -- flake.nix flake.lock`，确认更新范围，再运行检查和构建。Home Manager 使用同一套系统包，Neovim 和 Neovide 的版本覆盖见 [development.nix](../nixos/packages/development.nix)。
 - 编辑器运行 `:Lazy` 检查插件，`:Lazy profile` 查看加载耗时，`:checkhealth vim.lsp` 检查语言服务。Home Manager 部署的 [lazy-lock.json](../home/programs/neovim/config/lazy-lock.json) 是初始版本清单。编辑器更新产生的可写锁位于 `~/.local/state/nvim/`，需要持久复用的新版本应核对后再写回仓库。

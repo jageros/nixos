@@ -2,7 +2,7 @@
   imports = [ ../../shared/variables.nix ];
 
   config.var = {
-    hostname = "jager-desktop";
+    hostname = "jager-nixos";
     username = "jager";
     configDirectory = "/home/${config.var.username}/.config/nixos";
 

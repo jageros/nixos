@@ -1,6 +1,6 @@
 # jager 的 NixOS 配置
 
-本仓库管理一台 `x86_64-linux` 主机 `jager-desktop`，用户为 `jager`。NixOS 与 Home Manager 通过同一份 [Flake](flake.nix) 部署。
+本仓库管理一台 `x86_64-linux` 主机 `jager-nixos`，用户为 `jager`。NixOS 与 Home Manager 通过同一份 [Flake](flake.nix) 部署。
 
 | 项目 | 配置 |
 | --- | --- |
@@ -13,13 +13,13 @@
 
 ## 开始使用
 
-**首次安装**请按[安装指南](docs/installation.md)挂载文件系统，用实机扫描结果替换[硬件模板](hosts/jager-desktop/hardware-configuration.nix)，再执行安装。默认配置目录是 `/home/jager/.config/nixos`。
+**首次安装**请按[安装指南](docs/installation.md)挂载文件系统，用实机扫描结果替换[硬件模板](hosts/jager-nixos/hardware-configuration.nix)，再执行安装。默认配置目录是 `/home/jager/.config/nixos`。
 
 **更新已安装的系统**时，先在仓库根目录检查配置，再构建并应用。
 
 ```sh
 nix flake check --no-build
-sudo nixos-rebuild switch --flake .#jager-desktop
+sudo nixos-rebuild switch --flake .#jager-nixos
 ```
 
 按 `⌘ + Enter` 打开 Kitty，`Ctrl + Alt + N` 打开 Neovide，`⌘ + 空格` 打开启动器。按 `Ctrl + Alt + E` 打开 [Loaf](home/programs/loaf/default.nix) 双栏窗口，左边是下载目录，右边是主目录。这里的 `⌘` 对应 Linux 的 `Super` 键。
@@ -32,7 +32,7 @@ sudo nixos-rebuild switch --flake .#jager-desktop
 
 | 目录 | 负责内容 |
 | --- | --- |
-| [hosts/jager-desktop/](hosts/jager-desktop/) | [系统入口](hosts/jager-desktop/configuration.nix)、[用户入口](hosts/jager-desktop/home.nix)、硬件、主机软件和[实际变量值](hosts/jager-desktop/variables.nix) |
+| [hosts/jager-nixos/](hosts/jager-nixos/) | [系统入口](hosts/jager-nixos/configuration.nix)、[用户入口](hosts/jager-nixos/home.nix)、硬件、主机软件和[实际变量值](hosts/jager-nixos/variables.nix) |
 | [nixos/](nixos/default.nix) | 系统模块入口，按 [hardware](nixos/hardware/)、[system](nixos/system/)、[desktop](nixos/desktop/)、[services](nixos/services/) 和 [packages](nixos/packages/) 分类 |
 | [home/](home/default.nix) | 用户软件、[桌面设置](home/desktop/)、[应用](home/programs/)、[Shell](home/shell/)、[用户服务](home/services/) 和[脚本](home/scripts/) |
 | [shared/](shared/variables.nix) | NixOS 和 Home Manager 共用的 `var` 选项声明 |
