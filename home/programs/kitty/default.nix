@@ -27,6 +27,8 @@ in
       "super+v" = "paste_from_clipboard";
       "super+t" = "new_tab";
       "super+w" = "close_tab";
+      # Niri forwards Command+W with Control so it does not re-enter its binding.
+      "ctrl+super+w" = "close_tab";
       "super+n" = "new_os_window";
       "super+shift+w" = "close_os_window";
       "super+shift+[" = "previous_tab";

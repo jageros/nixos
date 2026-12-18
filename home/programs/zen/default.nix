@@ -18,6 +18,15 @@
 			# 不依赖 sine.engine.auto-update=false。
 			settings = lib.mkForce { };
 			keyboardShortcuts = [
+				# Niri forwards Command+W with Control so it does not re-enter its binding.
+				{
+					id = "key_close";
+					key = "w";
+					modifiers = {
+						control = true;
+						meta = true;
+					};
+				}
 				# Zen 默认把 Command+S 分给紧凑模式。与原保存网页的组合键互换。
 				{
 					id = "key_savePage";

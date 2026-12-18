@@ -34,25 +34,34 @@ input {
     mod-key "Super"
 }
 
-// 按两屏支持的模式识别接口，保留 59.94、239.76 Hz 等实际刷新率。
-// 只指定主屏原点，Niri 会将副屏紧贴缩放后的主屏右侧。
+// DP 为主屏，连接多个 DP 时优先识别 4K 屏。副屏紧贴缩放后的主屏右侧。
 spawn-sh-at-startup r#"
     niri msg --json outputs | jq -r '
-        def screen($w; $h; $hz):
-            .[] | select(.logical != null) as $out
-            | [.modes[] | select(.width == $w and .height == $h)]
+        def refresh($w; $h; $hz):
+            [.modes[] | select(.width == $w and .height == $h)]
             | min_by((.refresh_rate / 1000 - $hz) | fabs)
             | select(. != null and ((.refresh_rate / 1000 - $hz) | fabs) < 1)
-            | [$out.name, (.refresh_rate / 1000)];
-        [screen(3840; 2160; 60) as $left | screen(1920; 1080; 240) as $right
-            | select($left[0] != $right[0]) | $left + $right]
-        | select(length == 1) | .[0] | @tsv
+            | .refresh_rate / 1000;
+        [.[] | select(.logical != null)] as $outputs
+        | [$outputs[] | select(.name | startswith("DP-"))] as $dp
+        | [$dp[] | select(any(.modes[]; .width == 3840 and .height == 2160))] as $four_k_dp
+        | (if ($four_k_dp | length) == 1 then $four_k_dp[0]
+           elif ($dp | length) == 1 then $dp[0]
+           else empty end) as $main
+        | [$outputs[] | select(.name != $main.name)
+           | [.name, refresh(1920; 1080; 240)]] as $portraits
+        | (if ($portraits | length) == 1 then $portraits[0] else ["-", "-"] end) as $right
+        | [$main.name, ($main | refresh(3840; 2160; 60) // "-")] + $right | @tsv
     ' | while read -r main main_hz portrait portrait_hz; do
-        niri msg output "$main" mode "3840x2160@$main_hz"
+        if [ "$main_hz" != "-" ]; then
+            niri msg output "$main" mode "3840x2160@$main_hz"
+        fi
         niri msg output "$main" position set 0 0
-        niri msg output "$portrait" mode "1920x1080@$portrait_hz"
-        # Niri 的角度按逆时针定义，270° 对应顺时针 90°。
-        niri msg output "$portrait" transform 270
+        if [ "$portrait" != "-" ]; then
+            niri msg output "$portrait" mode "1920x1080@$portrait_hz"
+            # Niri 的角度按逆时针定义，270° 对应顺时针 90°。
+            niri msg output "$portrait" transform 270
+        fi
         niri msg action focus-monitor "$main"
     done
 "#
@@ -159,6 +168,8 @@ recent-windows {
         Mod+Shift+Tab   { previous-window; }
         Mod+grave       { next-window filter="app-id"; }
         Mod+Shift+grave { previous-window filter="app-id"; }
+        Mod+Left        { previous-window scope="output"; }
+        Mod+Right       { next-window scope="output"; }
     }
 }
 
@@ -445,8 +456,30 @@ window-rule {
 }
 
 binds {
-    Ctrl+Alt+Q repeat=false {
+    Mod+Q repeat=false {
         close-window
+    }
+    Mod+W pass-through=false {
+        release {
+            // Capture Command+W once, then let tabbed apps run their close action.
+            spawn-sh r#"
+                niri msg --json focused-window |
+                    jq -r 'select(. != null) | [.id, (.app_id // "" | ascii_downcase)] | @tsv' |
+                    while read -r id app_id; do
+                        case "$app_id" in
+                            google-chrome*|com.google.chrome*)
+                                exec wlrctl keyboard type w modifiers ctrl
+                                ;;
+                            kitty|net.kovidgoyal.kitty|zen-beta)
+                                exec wlrctl keyboard type w modifiers ctrl,super
+                                ;;
+                            *)
+                                exec niri msg action close-window --id "$id"
+                                ;;
+                        esac
+                    done
+            "#
+        }
     }
     Mod+Return repeat=false {
         spawn "kitty"
@@ -460,6 +493,11 @@ binds {
     Alt {
         release {
             spawn "noctalia" "msg" "panel-toggle" "control-center"
+        }
+    }
+    Mod+Alt {
+        release {
+            spawn "google-chrome-stable"
         }
     }
     Ctrl+Alt+X repeat=false {
@@ -533,17 +571,17 @@ binds {
     XF86AudioMicMute allow-when-locked=true {
         spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
     }
-    Ctrl+Alt+Left {
-        focus-column-left
+    Mod+Down {
+        focus-workspace-down
     }
-    Ctrl+Alt+Right {
-        focus-column-right
+    Mod+Up {
+        focus-workspace-up
     }
-    Ctrl+Alt+Down {
-        focus-window-down
+    Mod+Ctrl+Left {
+        focus-workspace-up
     }
-    Ctrl+Alt+Up {
-        focus-window-up
+    Mod+Ctrl+Right {
+        focus-workspace-down
     }
     Ctrl+Alt+grave repeat=false {
         focus-column-right-or-first
@@ -597,31 +635,31 @@ binds {
         move-workspace-up
     }
     // 为切换标签页和 Neovim 的备用文件保留 Ctrl+数字。
-    Ctrl+Alt+1 {
+    Mod+1 {
         focus-workspace 1
     }
-    Ctrl+Alt+2 {
+    Mod+2 {
         focus-workspace 2
     }
-    Ctrl+Alt+3 {
+    Mod+3 {
         focus-workspace 3
     }
-    Ctrl+Alt+4 {
+    Mod+4 {
         focus-workspace 4
     }
-    Ctrl+Alt+5 {
+    Mod+5 {
         focus-workspace 5
     }
-    Ctrl+Alt+6 {
+    Mod+6 {
         focus-workspace 6
     }
-    Ctrl+Alt+7 {
+    Mod+7 {
         focus-workspace 7
     }
-    Ctrl+Alt+8 {
+    Mod+8 {
         focus-workspace 8
     }
-    Ctrl+Alt+9 {
+    Mod+9 {
         focus-workspace 9
     }
     Ctrl+Alt+Shift+1 {
@@ -676,10 +714,10 @@ binds {
     Ctrl+Alt+C repeat=false {
         center-column
     }
-    Ctrl+Alt+H {
+    Mod+Shift+Left {
         set-column-width "-5%"
     }
-    Ctrl+Alt+L {
+    Mod+Shift+Right {
         set-column-width "+5%"
     }
     Ctrl+Alt+K {

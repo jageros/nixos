@@ -29,18 +29,18 @@
       "image/tiff" = "qimgv.desktop";
       "image/webp" = "zen-beta.desktop";
       "image/gif" = "zen-beta.desktop";
-      "x-scheme-handler/http" = "zen-beta.desktop";
-      "x-scheme-handler/https" = "zen-beta.desktop";
-      "text/html" = "zen-beta.desktop";
+      "x-scheme-handler/http" = "google-chrome.desktop";
+      "x-scheme-handler/https" = "google-chrome.desktop";
+      "text/html" = "google-chrome.desktop";
       # PDF 需使用 Zathura 的 MuPDF 桌面入口。
       "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
       "x-scheme-handler/chrome" = "zen-beta.desktop";
-      "application/x-extension-htm" = "zen-beta.desktop";
-      "application/x-extension-html" = "zen-beta.desktop";
-      "application/x-extension-shtml" = "zen-beta.desktop";
-      "application/xhtml+xml" = "zen-beta.desktop";
-      "application/x-extension-xhtml" = "zen-beta.desktop";
-      "application/x-extension-xht" = "zen-beta.desktop";
+      "application/x-extension-htm" = "google-chrome.desktop";
+      "application/x-extension-html" = "google-chrome.desktop";
+      "application/x-extension-shtml" = "google-chrome.desktop";
+      "application/xhtml+xml" = "google-chrome.desktop";
+      "application/x-extension-xhtml" = "google-chrome.desktop";
+      "application/x-extension-xht" = "google-chrome.desktop";
       "inode/directory" = "loaf.desktop";
       "application/x-directory" = "loaf.desktop";
     };

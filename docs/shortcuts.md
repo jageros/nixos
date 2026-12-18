@@ -9,6 +9,7 @@
 | 按键 | 操作 |
 | --- | --- |
 | ⌘ + Enter | 启动 Kitty |
+| 单独按下并松开 Alt + ⌘ | 打开 Google Chrome |
 | Ctrl + Alt + N / F | 启动 Neovide / Zen |
 | Ctrl + Alt + E | 打开 Loaf 双栏窗口，左侧为下载目录，右侧为主目录 |
 | ⌘ + 空格 | 打开应用启动器 |
@@ -22,6 +23,8 @@
 | Ctrl + Alt + X | 打开电源菜单 |
 | Ctrl + Alt + Shift + O | 关闭显示器 |
 
+Google Chrome 是 HTTP、HTTPS 和 HTML 的默认浏览器。
+
 在 Loaf 中，按 `F3` 切换分栏，`F9` 展开或收起侧栏，`Ctrl + H` 切换隐藏文件的显示。
 
 ## 窗口与工作区
@@ -31,15 +34,18 @@
 | ⌘ + Tab / ⌘ + Shift + Tab | 按最近使用顺序向前 / 向后切换窗口 |
 | ⌘ + 反引号 / ⌘ + Shift + 反引号 | 在当前应用的窗口间向前 / 向后切换 |
 | Ctrl + Alt + Tab | 打开窗口选择器 |
-| Ctrl + Alt + 方向键 | 左右切换列，上下切换同列窗口 |
-| Ctrl + Alt + 1–9 | 切换工作区 |
+| ⌘ + ← / → | 在当前显示器按最近使用顺序切到上一 / 下一窗口 |
+| ⌘ + ↑ / ↓，或 Ctrl + ⌘ + ← / → | 切换到上一 / 下一工作区 |
+| ⌘ + 1–9 | 跳到当前显示器上对应编号的工作区 |
 | Ctrl + Alt + Shift + 1–9 | 将当前列移到对应工作区 |
 | Ctrl + Alt + Shift + 方向键 | 左右移动当前列，上下移动同列窗口 |
-| Ctrl + Alt + H / L | 缩小 / 增大当前列的宽度 |
+| Shift + ⌘ + ← / → | 缩小 / 增大当前窗口列的宽度 |
 | Ctrl + Alt + K / J | 缩小 / 增大当前窗口的高度 |
 | Ctrl + Alt + W / Ctrl + Alt + Shift + F | 最大化当前列 / 切换全屏 |
 | Ctrl + Alt + V | 切换平铺和浮动 |
-| Ctrl + Alt + C / Q | 居中当前列 / 关闭窗口 |
+| Ctrl + Alt + C | 居中当前列 |
+| ⌘ + Q | 关闭当前窗口 |
+| ⌘ + W | 在 Chrome、Kitty 和 Zen 中关闭当前标签页，其他应用关闭当前窗口 |
 | Ctrl + Alt + M | 用字母标签定位并左键点击 |
 | Ctrl + Alt + Shift + M / C | 用网格定位并左键点击 / 用字母标签定位并右键点击 |
 | Ctrl + Alt + D / B | 通过 wlrctl 向下 / 向上滚动 |
@@ -58,7 +64,7 @@
 | Ctrl + C | 中断终端中的前台命令 |
 | Ctrl + Shift + F | 在 Zsh 中查看终端滚动历史，在编辑器内搜索当前文件 |
 | Ctrl + Shift + F6 | 检查 Kitty 生效的配置 |
-| Ctrl + 空格 | 切换输入法 |
+| 轻按左 / 右 Shift，或 Ctrl + 空格 | 切换中文与英文输入 |
 | F4 | 使用 Rime 时选择雾凇全拼或小鹤双拼 |
 
 ## Zen
