@@ -18,6 +18,10 @@
     python314Packages.pylatexenc
     uv
 
+    # AI 编程工具
+    deepseek-harness
+    codex
+
     # 命令行工具
     btop
     delta
@@ -25,5 +29,6 @@
     jq
     just
     pandoc
+    screen
   ];
 }
