@@ -33,6 +33,8 @@ M.specs = {
 
 function M.setup()
 	require("plugins.navigation.tree")
+	-- No detected projects is a normal session state. Skip only the empty-history notice.
+	vim.g.project_history_no_data_notified = 1
 	require("project").setup({
 		patterns = { ".git", "go.mod", "package.json", "pyproject.toml" },
 	})
