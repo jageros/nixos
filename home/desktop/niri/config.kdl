@@ -257,7 +257,8 @@ layer-rule {
 }
 
 window-rule {
-    opacity 0.7
+    // 以 Neovide 原编辑区的不透明度为所有应用窗口的基准。
+    opacity 0.88
     background-effect {
         xray true
         blur true
@@ -372,8 +373,6 @@ window-rule {
 window-rule {
     match app-id="neovide"
     open-on-workspace "code"
-    // Neovide 分别控制编辑区与边框透明度。
-    opacity 1.0
     background-effect {
         blur true
         saturation 0.5
@@ -414,8 +413,6 @@ window-rule {
     match app-id="^loaf(-split)?$"
     open-floating true
     open-focused true
-    // Loaf 独立混合背景和面板，文字、图标保持清晰。
-    opacity 1.0
     geometry-corner-radius 24
 }
 

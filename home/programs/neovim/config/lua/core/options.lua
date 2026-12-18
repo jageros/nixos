@@ -73,10 +73,9 @@ vim.g.neovide_scroll_animation_length = 0.2
 local palette = require("theme.darcula")
 local glass = palette.glass
 vim.g.neovide_theme = "dark"
--- The default Normal color fills the outer frame. Explicit backgrounds fill the editor.
-vim.g.neovide_opacity = glass.editor_opacity
-vim.g.neovide_normal_opacity = glass.frame_opacity
-vim.g.neovide_window_blurred = true
+-- Niri applies the shared window opacity after Neovide draws its UI.
+vim.g.neovide_opacity = 1.0
+vim.g.neovide_normal_opacity = 1.0
 vim.g.neovide_floating_blur = true
 vim.g.neovide_floating_blur_amount_x = glass.blur
 vim.g.neovide_floating_blur_amount_y = glass.blur

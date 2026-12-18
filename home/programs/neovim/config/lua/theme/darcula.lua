@@ -12,7 +12,7 @@ return {
 	declaration = "#FFC66D", call = "#E2C699", package = "#BED587",
 	type = "#86CED8", receiver = "#74C9FF",
 
-	-- Neovide multiplies editor opacity by (1 - winblend / 100) for floats.
+	-- Blend floating windows with the editor background.
 	blend = 9,
-	glass = { editor_opacity = 0.88, frame_opacity = 0.72, blur = 12.0, radius = 0.60 },
+	glass = { blur = 12.0, radius = 0.60 },
 }

@@ -47,12 +47,12 @@ fc-match ':family=AaNLYDSYY (Non-Commercial Use)'
 - 更换开关窗动画时，调整 [config.kdl](../home/desktop/niri/config.kdl) 末尾的动画引用。当前使用 [ribbons.kdl](../home/desktop/niri/animations/ribbons.kdl)，其余可选动画和[音效](../home/desktop/niri/sounds/)一并部署。
 - [Noctalia 顶栏](../home/desktop/noctalia/settings.toml)高 42 个逻辑像素。两组深色圆角背景的不透明度为 94%，中间透明。工作区随 Niri 动态变化，媒体和电池按实际状态显示。通知和 OSD 的背景不透明度为 88%，天气和日历卡片为 84%。
 - 桌面使用 12px 普通窗口圆角和 18px 工作区动画圆角。Noctalia 根据壁纸生成主题，[GTK](../home/desktop/gtk/default.nix) 使用 adw-gtk3-dark、Fluent 图标和 Bibata 光标。剪贴板最多保存 500 条，空闲 10 分钟锁屏。
-- [Kitty](../home/programs/kitty/default.nix) 使用 Comic Code、[固定配色](../home/programs/kitty/theme.conf)和[着色器](../home/programs/kitty/shaders/)。重开 Kitty 后按 `Ctrl + Shift + F6` 检查配置。Kitty、浏览器和微信共用 [Niri 的 70% 窗口不透明度与背景模糊](../home/desktop/niri/config.kdl)。Neovide 通过编辑器配置单独控制透明度。
-- [Neovide](../home/programs/neovide/default.nix) 开启垂直同步和空闲按需重绘。[编辑器选项](../home/programs/neovim/config/lua/core/options.lua)使用 240 Hz 作为读取不到刷新率时的回退值，失焦定时频率为 10 Hz。活动动画随所在屏幕当前模式运行。4K 屏为 60 Hz，1080p 屏最高 240 Hz，配置不强制切换输出模式。编辑区和外框的不透明度分别为 88% 和 72%。
+- [Kitty](../home/programs/kitty/default.nix) 使用 Comic Code、[固定配色](../home/programs/kitty/theme.conf)和[着色器](../home/programs/kitty/shaders/)。重开 Kitty 后按 `Ctrl + Shift + F6` 检查配置。普通应用窗口使用 [Niri 的 88% 整窗不透明度和背景模糊](../home/desktop/niri/config.kdl)，以 Neovide 原编辑区的不透明度为基准。
+- [Neovide](../home/programs/neovide/default.nix) 开启垂直同步和空闲按需重绘。[编辑器选项](../home/programs/neovim/config/lua/core/options.lua)使用 240 Hz 作为读取不到刷新率时的回退值，失焦定时频率为 10 Hz。活动动画随所在屏幕当前模式运行。4K 屏为 60 Hz，1080p 屏最高 240 Hz，配置不强制切换输出模式。
 
 ## 文件关联与个人数据
 
-- [Loaf 外观](../home/programs/loaf/default.nix)使用独立的冷灰配色，窗口与面板背景的不透明度分别为 72% 和 48%。Home Manager 每次激活都会把外观合并到可写的 `~/.config/loaf/config.json`，保留会话和已有的侧栏、目录、快捷键偏好。应用配置前先关闭 Loaf，更新后重新登录，让文件选择器也加载新版本。
+- [Loaf 外观](../home/programs/loaf/default.nix)使用独立的冷灰配色，面板颜色在不透明的窗口底色上混合，最终整窗透明度由 Niri 设置。Home Manager 每次激活都会把外观合并到可写的 `~/.config/loaf/config.json`，保留会话和已有的侧栏、目录、快捷键偏好。应用配置前先关闭 Loaf，更新后重新登录，让文件选择器也加载新版本。
 - `Ctrl + Alt + E` 通过 [Loaf 补丁](../nixos/desktop/loaf.patch)打开独立窗口。左侧默认按修改日期分组显示下载目录的缩略图，右侧默认以列表显示主目录和隐藏文件。已有的目录视图优先。未指定 XDG 下载目录时使用 `~/Downloads`，无法打开下载目录时只显示主目录。升级 Loaf 后需检查补丁是否仍能应用。
 - [Loaf](../nixos/desktop/xdg-portal.nix) 负责目录和文件选择器。目录查询应返回 `loaf.desktop`。[Yazi](../home/programs/yazi/yazi.toml) 用 Neovim 编辑文本，用 mpv 播放音视频。其他文件按 [MIME 设置](../home/desktop/mime/default.nix) 分派。常见图片使用 qimgv，GIF 和 WebP 使用 Zen，PDF 使用 Zathura。
 - [Fcitx5 模块](../home/desktop/fcitx5/default.nix)提供雾凇全拼和小鹤双拼，按 `F4` 选择方案。个人词频、设备标识和同步记录留在用户数据目录 `~/.local/share/fcitx5/rime/`，有迁移需要时单独备份。

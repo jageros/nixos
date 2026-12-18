@@ -5,7 +5,8 @@ let
     themeMode = "dark";
     accentName = "wallpaper";
     wallpaperPaletteSource = "loaf";
-    backgroundOpacity = "0.72";
+    # 由 Niri 统一处理窗口透明度，面板只在窗口底色上混合。
+    backgroundOpacity = "1.0";
     panelOpacity = "0.48";
     lowPower = "off";
     showBackgroundShapes = "false";
