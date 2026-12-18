@@ -47,7 +47,7 @@ fc-match ':family=AaNLYDSYY (Non-Commercial Use)'
 - 更换开关窗动画时，调整 [config.kdl](../home/desktop/niri/config.kdl) 末尾的动画引用。当前使用 [ribbons.kdl](../home/desktop/niri/animations/ribbons.kdl)，其余可选动画和[音效](../home/desktop/niri/sounds/)一并部署。
 - [Noctalia 顶栏](../home/desktop/noctalia/settings.toml)高 42 个逻辑像素。两组深色圆角背景的不透明度为 94%，中间透明。工作区随 Niri 动态变化，媒体和电池按实际状态显示。通知和 OSD 的背景不透明度为 88%，天气和日历卡片为 84%。
 - 桌面使用 12px 普通窗口圆角和 18px 工作区动画圆角。Noctalia 根据壁纸生成主题，[GTK](../home/desktop/gtk/default.nix) 使用 adw-gtk3-dark、Fluent 图标和 Bibata 光标。剪贴板最多保存 500 条，空闲 10 分钟锁屏。
-- [Kitty](../home/programs/kitty/default.nix) 使用 Comic Code、[固定配色](../home/programs/kitty/theme.conf)和[着色器](../home/programs/kitty/shaders/)。重开 Kitty 后按 `Ctrl + Shift + F6` 检查配置。Kitty 背景不透明度为 88%，Niri 不额外降低 Kitty 和 Neovide 的整窗不透明度。
+- [Kitty](../home/programs/kitty/default.nix) 使用 Comic Code、[固定配色](../home/programs/kitty/theme.conf)和[着色器](../home/programs/kitty/shaders/)。重开 Kitty 后按 `Ctrl + Shift + F6` 检查配置。Kitty、浏览器和微信共用 [Niri 的 70% 窗口不透明度与背景模糊](../home/desktop/niri/config.kdl)。Neovide 通过编辑器配置单独控制透明度。
 - [Neovide](../home/programs/neovide/default.nix) 开启垂直同步和空闲按需重绘。[编辑器选项](../home/programs/neovim/config/lua/core/options.lua)使用 240 Hz 作为读取不到刷新率时的回退值，失焦定时频率为 10 Hz。活动动画随所在屏幕当前模式运行。4K 屏为 60 Hz，1080p 屏最高 240 Hz，配置不强制切换输出模式。编辑区和外框的不透明度分别为 88% 和 72%。
 
 ## 文件关联与个人数据

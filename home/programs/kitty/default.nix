@@ -37,7 +37,8 @@ in
     font.name = "Comic Code";
     font.size = 11;
     settings = {
-      background_opacity = "0.88";
+      # 窗口透明度由 Niri 统一处理，避免和 Kitty 的背景透明度叠加。
+      background_opacity = "1.0";
       scrollback_lines = 10000;
       initial_window_width = 1200;
       initial_window_height = 600;

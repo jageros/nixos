@@ -306,8 +306,6 @@ window-rule {
 
 window-rule {
     match app-id="kitty"
-    // Kitty 自行处理背景透明度，保留文字的不透明度。
-    opacity 1.0
     default-column-width {
         proportion 0.45
     }
