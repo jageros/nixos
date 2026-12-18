@@ -22,6 +22,7 @@
 		pull.rebase = true;
 		core.whitespace = "error";
 		core.preloadindex = true;
+		core.pager = "cat";
 		diff.context = "3";
 		diff.interHunkContext = "10";
 		status = {
