@@ -21,15 +21,15 @@ layout {
         off
         width 0
     }
-    // 窄阴影仅绘制在窗口外侧，保留黑色壁纸上的层次。
+    // 稍强的外阴影用于分开深色窗口与壁纸。
     shadow {
         on
         draw-behind-window false
-        softness 5
-        spread 1
-        offset x=0 y=2
-        color "#30303099"
-        inactive-color "#25252580"
+        softness 8
+        spread 2
+        offset x=0 y=3
+        color "#363636D9"
+        inactive-color "#2C2C2CB3"
     }
 
     // 窗口和工作区切换只使用 config.kdl 中的滑动弹簧。
@@ -45,8 +45,15 @@ layout {
 }
 
 window-rule {
-    // 保留窗口背景的暗色渐变，关闭边缘玻璃折射和高光。
-    draw-border-with-background true
+    // 暗背景上用一像素的中性灰轮廓保持窗口边界清晰。
+    draw-border-with-background false
+    border {
+        on
+        width 1
+        active-color "#5E5E5EB0"
+        inactive-color "#45454599"
+        urgent-color "#777777CC"
+    }
 
     background-effect {
         tint {
@@ -63,8 +70,25 @@ window-rule {
             oklab true
         }
 
+        // 玻璃折射限于窄倒角。关闭色散与顶层高光，保持文字和控件清晰。
         liquid-glass {
-            off
+            on
+            bevel-profile "squircle"
+            bevel-px 8.0
+            ior 1.45
+            thickness 18.0
+            refraction-scale 0.55
+            bevel-clarity 0.35
+            dispersion 0.0
+            edge-vibrancy 0.0
+            rim-width 1.0
+            rim-strength 0.15
+            rim-iridescence 0.0
+            specular-strength 0.0
+            caustic-strength 0.0
+            inner-shadow 0.0
+            adaptive-contrast false
+            rim-over-window false
         }
     }
 }

@@ -319,9 +319,6 @@ fill_color = "primary"
 transition_duration = 4000
 transition_on_startup = true
 
-    [wallpaper.default]
-    path = "color:#000000"
-
 [widget.launcher]
 glyph = "snowflake"
 
