@@ -168,8 +168,6 @@ recent-windows {
         Mod+Shift+Tab   { previous-window; }
         Mod+grave       { next-window filter="app-id"; }
         Mod+Shift+grave { previous-window filter="app-id"; }
-        Mod+Left        { previous-window scope="output"; }
-        Mod+Right       { next-window scope="output"; }
     }
 }
 
@@ -570,6 +568,12 @@ binds {
     }
     XF86AudioMicMute allow-when-locked=true {
         spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"
+    }
+    Mod+Left {
+        focus-column-left
+    }
+    Mod+Right {
+        focus-column-right
     }
     Mod+Down {
         focus-workspace-down
