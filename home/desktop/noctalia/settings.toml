@@ -41,7 +41,7 @@ end = [ "group:status" ]
     [[bar.default.capsule_group]]
     id = "status"
     members = [
-        "clock", "cpu", "ram", "network_rx", "network_tx",
+        "network_rx", "network_tx", "clock", "cpu", "ram",
         "media", "audio_visualizer", "tray", "volume", "input_volume",
         "network", "bluetooth", "notifications", "battery",
     ]

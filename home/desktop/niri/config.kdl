@@ -502,6 +502,9 @@ binds {
     Mod+SPACE repeat=false allow-inhibiting=false {
         spawn "noctalia" "msg" "panel-toggle" "launcher"
     }
+    Ctrl+Space repeat=false {
+        spawn "fcitx5-remote" "-t"
+    }
     Ctrl+Alt+Shift+Page_Down repeat=false {
         spawn "noctalia" "msg" "wallpaper-next"
     }

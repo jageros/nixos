@@ -14,28 +14,20 @@ let
     "share/rime-data/custom_phrase_double.txt" = ./rime/custom_phrase_double.txt;
   };
 
-  # Merge the hotkeys into Fcitx5's writable config before the daemon starts.
+  # Replace the toggle keys in Fcitx5's writable config before the daemon starts.
   configureShortcuts = pkgs.writeShellScript "fcitx5-configure-shortcuts" ''
     set -eu
     umask 077
     config_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/fcitx5"
     ${pkgs.coreutils}/bin/mkdir -p "$config_dir"
     config_file="$config_dir/config"
-    if [ ! -e "$config_file" ]; then
-      ${pkgs.coreutils}/bin/touch "$config_file"
-    fi
 
-    exec ${pkgs.crudini}/bin/crudini --merge "$config_file" <<'INI'
-    [Hotkey]
-    ModifierOnlyKeyTimeout=250
-
-    [Hotkey/TriggerKeys]
-    0=Control+space
-    1=Zenkaku_Hankaku
-    2=Hangul
-    3=Shift_L
-    4=Shift_R
-    INI
+    # Fcitx5 uses the text before '=' as the key, including trailing spaces.
+    exec ${pkgs.crudini}/bin/crudini --ini-options=nospace \
+      --set "$config_file" Hotkey AltTriggerKeys "" \
+      --del "$config_file" Hotkey/AltTriggerKeys \
+      --del "$config_file" Hotkey/TriggerKeys \
+      --set "$config_file" Hotkey/TriggerKeys 0 Control+space
   '';
 in {
   xdg.configFile = {

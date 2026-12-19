@@ -64,7 +64,7 @@ Google Chrome 是 HTTP、HTTPS 和 HTML 的默认浏览器。
 | Ctrl + C | 中断终端中的前台命令 |
 | Ctrl + Shift + F | 在 Zsh 中查看终端滚动历史，在编辑器内搜索当前文件 |
 | Ctrl + Shift + F6 | 检查 Kitty 生效的配置 |
-| 轻按左 / 右 Shift，或 Ctrl + 空格 | 切换中文与英文输入 |
+| Ctrl + 空格 | 通过 Niri 切换 Fcitx5 中文与英文输入 |
 | F4 | 使用 Rime 时选择雾凇全拼或小鹤双拼 |
 
 ## Zen
